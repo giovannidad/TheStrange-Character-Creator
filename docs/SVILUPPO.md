@@ -11,6 +11,8 @@ HTML, CSS e JavaScript senza librerie e senza compilazione.
 | `app/index.html`, `app/style.css` | pagina e stile |
 | `app/js/app.js` | interfaccia e salvataggio (`localStorage`) |
 | `app/js/rules.js` | calcoli, scelte obbligatorie, focus ammessi |
+| `app/js/data-cyphers.js` | catalogo dei cypher |
+| `app/js/dossier.js` | fascicolo top secret |
 | `app/js/generator.js` | generatore casuale |
 | `app/js/pdf.js` | PDF con campi modulo (AcroForm) |
 | `app/js/data-*.js` | tipi, descrittori, focus, equipaggiamento |

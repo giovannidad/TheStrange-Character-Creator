@@ -74,6 +74,6 @@
     });
     c.origin = pick(TS.origins.slice(0, -1), rnd);
     outfit(c, rnd);
-    return c;
+    return TS.startingCyphers(c, rnd);
   };
 })();

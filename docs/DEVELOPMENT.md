@@ -11,6 +11,8 @@ Plain HTML, CSS and JavaScript: no libraries, no build step.
 | `app/index.html`, `app/style.css` | page and styles |
 | `app/js/app.js` | interface and storage (`localStorage`) |
 | `app/js/rules.js` | calculations, required choices, allowed foci |
+| `app/js/data-cyphers.js` | cypher catalogue |
+| `app/js/dossier.js` | top secret dossier |
 | `app/js/generator.js` | random generator |
 | `app/js/pdf.js` | PDF with form fields (AcroForm) |
 | `app/js/data-*.js` | types, descriptors, foci, equipment |

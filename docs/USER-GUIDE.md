@@ -20,6 +20,14 @@ A startup screen shows logo, name and version while the app, when online, looks 
 
 *Genera a caso* builds a complete character: pick recursion, type and name nationality (Italian, English/American, French, German, Spanish, Japanese) or leave them random, reroll as you like, then press *Tieni* (keep).
 
+**Other recursions:** adding one from the sheet assigns a random allowed focus; you can change it.
+
+**Top secret file:** *Azioni → Esporta fascicolo* (colour, or black and white with no background) builds a Fondazione dossier with photo, barcode (sheet creation date and time) and editable values. The portrait also appears next to the background in the regular PDF.
+
+**Starting cyphers:** new characters get as many random cyphers as they can carry; the GM may change them.
+
+**Cyphers:** the *Zaino* tab has the full core book list (name, effect, level) with search, or rolls a random one; level and sub-tables are rolled when you add it.
+
 **Name only:** type it or generate it (*Genera solo il nome*) during creation, in the *Storia* tab or in the random character window; an existing sheet also has *Azioni → Cambia nome* (change name).
 
 Constraints applied:

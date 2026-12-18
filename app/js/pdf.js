@@ -33,7 +33,8 @@
     return '<' + hex.toUpperCase() + '>';
   }
 
-  function width(s, size) {
+  function width(s, size, mono) {
+    if (mono) return ansi(s).length * size * 0.6;
     let n = 0;
     for (const ch of ansi(s)) {
       const base = ch.normalize('NFD').charCodeAt(0);
@@ -42,24 +43,43 @@
     return n * size / 1000;
   }
 
-  function wrap(text, size, max) {
+  function wrap(text, size, max, mono) {
     const lines = [];
     String(text == null ? '' : text).split('\n').forEach(function (par) {
       let line = '';
       par.split(' ').forEach(function (word) {
-        while (width(word, size) > max) {
+        while (width(word, size, mono) > max) {
           let cut = word.length - 1;
-          while (cut > 1 && width(word.slice(0, cut), size) > max) cut--;
+          while (cut > 1 && width(word.slice(0, cut), size, mono) > max) cut--;
           if (line) { lines.push(line); line = ''; }
           lines.push(word.slice(0, cut));
           word = word.slice(cut);
         }
         const test = line ? line + ' ' + word : word;
-        if (width(test, size) > max) { lines.push(line); line = word; } else line = test;
+        if (width(test, size, mono) > max) { lines.push(line); line = word; } else line = test;
       });
       lines.push(line);
     });
     return lines;
+  }
+
+  // Misure di un JPEG incorporato come data URL; null se non è utilizzabile.
+  function jpeg(url) {
+    const m = /^data:image\/jpe?g;base64,(.+)$/.exec(url || '');
+    if (!m) return null;
+    let data;
+    try { data = atob(m[1]); } catch (e) { return null; }
+    let i = 2;
+    while (i + 9 < data.length && data.charCodeAt(i) === 255) {
+      const mark = data.charCodeAt(i + 1), len = data.charCodeAt(i + 2) * 256 + data.charCodeAt(i + 3);
+      if (mark >= 192 && mark <= 195) {
+        const parts = data.charCodeAt(i + 9);
+        if (parts !== 1 && parts !== 3) return null;
+        return { data: data, parts: parts, h: data.charCodeAt(i + 5) * 256 + data.charCodeAt(i + 6), w: data.charCodeAt(i + 7) * 256 + data.charCodeAt(i + 8) };
+      }
+      i += 2 + len;
+    }
+    return null;
   }
 
   const num = function (n) { return Math.round(n * 100) / 100; };
@@ -72,37 +92,61 @@
     const catalog = reserve(), pagesId = reserve();
     const font = add('<</Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding>>');
     const bold = add('<</Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding>>');
-    const res = '/Resources <</Font <</F1 ' + font + ' 0 R /F2 ' + bold + ' 0 R>>>>';
+    const mono = add('<</Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding>>');
+    const monoBold = add('<</Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding>>');
+    const fonts = '/Font <</F1 ' + font + ' 0 R /F2 ' + bold + ' 0 R /F3 ' + mono + ' 0 R /F4 ' + monoBold + ' 0 R>>';
+    const res = '/Resources <<' + fonts + '>>';
+    const images = {};
+    const face = function (opt) { return opt.mono ? (opt.bold ? '/F4' : '/F3') : (opt.bold ? '/F2' : '/F1'); };
+    const LILAC = '0.95 0.94 0.98';
     const pages = [], fields = [], names = {};
     let page = null;
 
     const api = {
       y: M,   // coordinate dall'alto della pagina
       newPage: function () {
-        page = { id: reserve(), ops: [], annots: [] };
+        page = { id: reserve(), ops: [], annots: [], images: {} };
         pages.push(page);
         api.y = M;
       },
       text: function (x, y, s, size, opt) {
         opt = opt || {};
         const color = opt.color || '0.1 0.08 0.18';
-        page.ops.push('BT /' + (opt.bold ? 'F2' : 'F1') + ' ' + size + ' Tf ' + color + ' rg ' + num(x) + ' ' + num(H - y) + ' Td ' + lit(s) + ' Tj ET');
+        page.ops.push('BT ' + face(opt) + ' ' + size + ' Tf ' + color + ' rg ' + num(x) + ' ' + num(H - y) + ' Td ' + lit(s) + ' Tj ET');
       },
       rect: function (x, y, w, h, fill, stroke) {
         page.ops.push((fill ? fill + ' rg ' : '') + (stroke ? stroke + ' RG 0.8 w ' : '') + num(x) + ' ' + num(H - y - h) + ' ' + num(w) + ' ' + num(h) + ' re ' + (fill && stroke ? 'B' : fill ? 'f' : 'S'));
+      },
+      // Disegna l'immagine riempiendo il riquadro (ritaglia l'eccedenza).
+      image: function (url, x, y, w, h) {
+        const img = jpeg(url);
+        if (!img) return false;
+        if (!images[url]) images[url] = { name: 'Im' + (Object.keys(images).length + 1), id: add(stream('/Type /XObject /Subtype /Image /Width ' + img.w + ' /Height ' + img.h +
+          ' /ColorSpace /' + (img.parts === 1 ? 'DeviceGray' : 'DeviceRGB') + ' /BitsPerComponent 8 /Filter /DCTDecode', img.data)) };
+        const it = images[url], k = Math.max(w / img.w, h / img.h), iw = img.w * k, ih = img.h * k;
+        page.images[it.name] = it.id;
+        page.ops.push('q ' + [x, H - y - h, w, h].map(num).join(' ') + ' re W n ' + [iw, 0, 0, ih, x + (w - iw) / 2, H - y - h + (h - ih) / 2].map(num).join(' ') + ' cm /' + it.name + ' Do Q');
+        return true;
+      },
+      // Ruota di deg gradi (antiorario) attorno a (x, y) ciò che disegna fn.
+      rotated: function (x, y, deg, fn) {
+        const a = deg * Math.PI / 180, cos = Math.cos(a), sin = Math.sin(a), px = x, py = H - y;
+        page.ops.push('q ' + [cos, sin, -sin, cos, px - px * cos + py * sin, py - px * sin - py * cos].map(function (n) { return Math.round(n * 10000) / 10000; }).join(' ') + ' cm');
+        fn();
+        page.ops.push('Q');
       },
       field: function (name, x, y, w, h, value, opt) {
         opt = opt || {};
         names[name] = (names[name] || 0) + 1;
         if (names[name] > 1) name += '_' + names[name];
-        const size = opt.size || 10, face = opt.bold ? '/F2' : '/F1', multi = !!opt.multi, align = opt.align || 0;
+        const size = opt.size || 10, font = face(opt), bg = opt.bg === undefined ? LILAC : opt.bg, multi = !!opt.multi, align = opt.align || 0;
         const v = String(value == null ? '' : value);
-        const lines = multi ? wrap(v, size, w - 6) : [v];
-        let ap = '0.95 0.94 0.98 rg 0 0 ' + num(w) + ' ' + num(h) + ' re f\n/Tx BMC q 1 1 ' + num(w - 2) + ' ' + num(h - 2) + ' re W n BT ' + face + ' ' + size + ' Tf 0 g\n';
+        const lines = multi ? wrap(v, size, w - 6, opt.mono) : [v];
+        let ap = (bg ? bg + ' rg 0 0 ' + num(w) + ' ' + num(h) + ' re f\n' : '') + '/Tx BMC q 1 1 ' + num(w - 2) + ' ' + num(h - 2) + ' re W n BT ' + font + ' ' + size + ' Tf 0 g\n';
         let ly = multi ? h - size - 2 : (h - size) / 2 + size * 0.22;
         let px = 0, py = 0;
         lines.forEach(function (line) {
-          const lx = align === 1 ? Math.max(2, (w - width(line, size)) / 2) : 3;
+          const lx = align === 1 ? Math.max(2, (w - width(line, size, opt.mono)) / 2) : 3;
           ap += num(lx - px) + ' ' + num(ly - py) + ' Td ' + lit(line) + ' Tj\n';
           px = lx; py = ly; ly -= size * 1.17;
         });
@@ -110,11 +154,12 @@
         const apId = add(stream('/Type /XObject /Subtype /Form /BBox [0 0 ' + num(w) + ' ' + num(h) + '] ' + res, ap));
         const id = add('<</Type /Annot /Subtype /Widget /FT /Tx /T ' + lit(name) + ' /V ' + str(v) + ' /DV ' + str(v) +
           ' /Rect [' + [x, H - y - h, x + w, H - y].map(num).join(' ') + '] /F 4 /P ' + page.id + ' 0 R /Q ' + align + (multi ? ' /Ff 4096' : '') +
-          ' /DA (' + face + ' ' + size + ' Tf 0 g) /MK <</BG [0.95 0.94 0.98]>> /AP <</N ' + apId + ' 0 R>>>>');
+          ' /DA (' + font + ' ' + size + ' Tf 0 g)' + (bg ? ' /MK <</BG [' + bg + ']>>' : '') + ' /AP <</N ' + apId + ' 0 R>>>>');
         page.annots.push(id); fields.push(id);
       },
-      check: function (name, x, y, size, on) {
-        const s = num(size), box = '0.95 0.94 0.98 rg 0 0 ' + s + ' ' + s + ' re f 0.35 0.3 0.5 RG 0.8 w 0.4 0.4 ' + num(s - 0.8) + ' ' + num(s - 0.8) + ' re S';
+      check: function (name, x, y, size, on, bg) {
+        if (bg === undefined) bg = LILAC;
+        const s = num(size), box = (bg ? bg + ' rg 0 0 ' + s + ' ' + s + ' re f ' : '') + '0.35 0.3 0.5 RG 0.8 w 0.4 0.4 ' + num(s - 0.8) + ' ' + num(s - 0.8) + ' re S';
         const mark = ' 0 0 0 RG 1.6 w ' + num(s * 0.2) + ' ' + num(s * 0.52) + ' m ' + num(s * 0.42) + ' ' + num(s * 0.25) + ' l ' + num(s * 0.82) + ' ' + num(s * 0.78) + ' l S';
         const dict = '/Type /XObject /Subtype /Form /BBox [0 0 ' + s + ' ' + s + ']';
         const yes = add(stream(dict, box + mark)), off = add(stream(dict, box));
@@ -126,10 +171,11 @@
       build: function () {
         pages.forEach(function (p) {
           const content = add(stream('', p.ops.join('\n')));
-          objs[p.id] = '<</Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + W + ' ' + H + '] ' + res + ' /Contents ' + content + ' 0 R /Annots [' + p.annots.map(function (a) { return a + ' 0 R'; }).join(' ') + ']>>';
+          const xo = Object.keys(p.images).map(function (n) { return '/' + n + ' ' + p.images[n] + ' 0 R'; }).join(' ');
+          objs[p.id] = '<</Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources <<' + fonts + (xo ? ' /XObject <<' + xo + '>>' : '') + '>> /Contents ' + content + ' 0 R /Annots [' + p.annots.map(function (a) { return a + ' 0 R'; }).join(' ') + ']>>';
         });
         objs[pagesId] = '<</Type /Pages /Count ' + pages.length + ' /Kids [' + pages.map(function (p) { return p.id + ' 0 R'; }).join(' ') + ']>>';
-        objs[catalog] = '<</Type /Catalog /Pages ' + pagesId + ' 0 R /AcroForm <</Fields [' + fields.map(function (f) { return f + ' 0 R'; }).join(' ') + '] /NeedAppearances true /DR <</Font <</F1 ' + font + ' 0 R /F2 ' + bold + ' 0 R>>>> /DA (/F1 10 Tf 0 g)>>>>';
+        objs[catalog] = '<</Type /Catalog /Pages ' + pagesId + ' 0 R /AcroForm <</Fields [' + fields.map(function (f) { return f + ' 0 R'; }).join(' ') + '] /NeedAppearances true /DR <<' + fonts + '>> /DA (/F1 10 Tf 0 g)>>>>';
         const info = add('<</Title ' + str(title) + ' /Producer (The Strange Character Creator)>>');
         let out = '%PDF-1.6\n%\xE2\xE3\xCF\xD3\n';
         const offsets = [];
@@ -145,6 +191,8 @@
     };
     return api;
   }
+
+  TS.pdfKit = { Doc: Doc, width: width, wrap: wrap, jpeg: jpeg, W: W, H: H };
 
   TS.buildPDF = function (c) {
     const R = TS.rules, s = R.stats(c), type = R.type(c), desc = R.descriptor(c);
@@ -171,7 +219,7 @@
       let y = M + 22;
       labeled('Nome', p + 'nome', M, y, 230, c.name, { size: 12 });
       labeled('Giocatore', p + 'giocatore', M + 238, y, 150, c.player);
-      labeled('Grado', p + 'grado', M + 396, y, 55, R.tier(c), { align: 1, size: 12 });
+      labeled('Livello', p + 'livello', M + 396, y, 55, R.tier(c), { align: 1, size: 12 });
       labeled('PE', p + 'pe', M + 459, y, inner - 459, c.xp, { align: 1, size: 12 });
       y += 31;
       labeled('Descrittore', p + 'descrittore', M, y, 150, desc.name, { bold: true });
@@ -234,13 +282,17 @@
 
       title('Cypher', M, y, inner);
       const nCyph = Math.max(st.cyphers, c.cyphers.length, 3);
+      let ry = y + 17;
       for (let i = 0; i < Math.min(nCyph, 6); i++) {
-        const x = c.cyphers[i] || {}, ry = y + 17 + i * 16;
-        doc.field(p + 'cypher_' + i, M, ry, 150, 15, x.name, { size: 8 });
-        doc.field(p + 'cypher_liv_' + i, M + 153, ry, 30, 15, x.level, { size: 8, align: 1 });
-        doc.field(p + 'cypher_eff_' + i, M + 186, ry, inner - 186, 15, x.effect, { size: 8 });
+        const x = c.cyphers[i] || {};
+        // Gli effetti lunghi vanno su più righe.
+        const h = (x.effect || '').length > 80 ? 32 : 15;
+        doc.field(p + 'cypher_' + i, M, ry, 150, h, x.name, { size: 8, multi: h > 15 });
+        doc.field(p + 'cypher_liv_' + i, M + 153, ry, 30, h, x.level, { size: 8, align: 1 });
+        doc.field(p + 'cypher_eff_' + i, M + 186, ry, inner - 186, h, x.effect, { size: h > 15 ? 7 : 8, multi: h > 15 });
+        ry += h + 1;
       }
-      y += 17 + Math.min(nCyph, 6) * 16 + 8;
+      y = ry + 8;
 
       title('Equipaggiamento', M, y, half);
       title('Note', M + half + 10, y, half);
@@ -260,12 +312,19 @@
     });
     blocks.push(['Artefatti', 'artefatti', c.artifacts, 70]);
     blocks.push(['Tratti del descrittore', 'tratti', desc.traits.join('\n'), 60]);
-    blocks.push(['Avanzamenti', 'avanzamenti', c.bought.map(function (b, i) { return 'Grado ' + (Math.floor(i / 4) + 1) + ': ' + b.note; }).join('\n'), 120]);
+    blocks.push(['Avanzamenti', 'avanzamenti', c.bought.map(function (b, i) { return 'Livello ' + (Math.floor(i / 4) + 1) + ': ' + b.note; }).join('\n'), 120]);
     if (allSkills.length > 14) blocks.push(['Altre abilità', 'altre_abilita', allSkills.slice(14).map(function (k) { return k.sign.replace('−', '-') + ' ' + k.name; }).join('\n'), 90]);
+    const photo = !!jpeg(c.portrait);
     blocks.forEach(function (b) {
       if (y + 17 + b[3] > H - M) { doc.newPage(); y = M; }
-      title(b[0], M, y, inner);
-      doc.field(b[1], M, y + 17, inner, b[3], b[2], { multi: true, size: 9 });
+      // Con il ritratto il background si restringe per fargli posto.
+      const beside = photo && b[1] === 'background', w = beside ? inner - 146 : inner;
+      title(b[0], M, y, w);
+      doc.field(b[1], M, y + 17, w, b[3], b[2], { multi: true, size: 9 });
+      if (beside) {
+        title('Ritratto', M + inner - 136, y, 136);
+        doc.image(c.portrait, M + inner - 136, y + 17, 136, b[3]);
+      }
       y += b[3] + 25;
     });
 
@@ -298,7 +357,7 @@
       names.forEach(function (n) { ty += 12; doc.text(x + 8, ty, n, 10, { bold: true }); });
       const cost = R.costLabel(a.cost);
       ty += 10;
-      doc.text(x + 8, ty, [a.where + (a.tier ? ', grado ' + a.tier : ''), a.kind === 'A' ? 'Azione' : 'Passiva', cost].filter(Boolean).join('  |  '), 7, { color: ACC });
+      doc.text(x + 8, ty, [a.where + (a.tier ? ', livello ' + a.tier : ''), a.kind === 'A' ? 'Azione' : 'Passiva', cost].filter(Boolean).join('  |  '), 7, { color: ACC });
       ty += 9;
       if (a.en) doc.text(x + 8, ty, a.en + (a.page ? ' - ' + a.page : ''), 6.5, { color: '0.45 0.42 0.55' });
       body.forEach(function (line) { ty += 10.5; doc.text(x + 8, ty, line, 8.5); });

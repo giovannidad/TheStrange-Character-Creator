@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 const js = '../app/js/';
-for (const f of ['data-base', 'data-types', 'data-descriptors', 'data-foci-core', 'data-foci-extra', 'data-equip', 'rules', 'generator', 'pdf']) await import(js + f + '.js');
+for (const f of ['data-base', 'data-types', 'data-descriptors', 'data-foci-core', 'data-foci-extra', 'data-equip', 'data-cyphers', 'rules', 'generator', 'pdf', 'dossier']) await import(js + f + '.js');
 const { TS } = globalThis, R = TS.rules;
 
 const checkAbility = (a, where) => {
@@ -13,7 +13,7 @@ const checkAbility = (a, where) => {
 };
 for (const t of TS.types) for (const g of ['auto', 'pick', 'extra']) for (let n = 1; n <= 6; n++) t[g][n].forEach((a) => checkAbility(a, t.id));
 for (const f of TS.foci) for (let n = 1; n <= 6; n++) {
-  assert.ok(f.tiers[n].length, `${f.id}: grado ${n} vuoto`);
+  assert.ok(f.tiers[n].length, `${f.id}: livello ${n} vuoto`);
   f.tiers[n].forEach((a) => checkAbility(a, f.id));
 }
 assert.equal(new Set(TS.foci.map((f) => f.id)).size, TS.foci.length, 'id focus duplicati');
@@ -92,10 +92,28 @@ for (const [k, set] of Object.entries(TS.names)) {
 }
 assert.ok(seenFoci.size > 50, 'poca varietà: ' + seenFoci.size);
 
+// Cypher: la tabella d100 è coperta senza buchi e i tiri sono validi
+for (let n = 1; n <= 100; n++) assert.equal(TS.cyphers.filter((x) => n >= x.from && n <= x.to).length, 1, 'd100 ' + n);
+for (const x of TS.cyphers) {
+  assert.ok(x.name && x.en && x.text && x.bonus >= 0 && x.bonus <= 4, x.name);
+  if (x.table) assert.equal(x.table.rows.at(-1)[0], x.table.die, x.name);
+  for (const r of [0, 0.5, 0.999999]) {
+    const made = TS.makeCypher(x, () => r);
+    assert.ok(Number(made.level) >= 1 + x.bonus && Number(made.level) <= 6 + x.bonus && !made.effect.includes('undefined'), x.name);
+  }
+}
+assert.ok(TS.randomCypher(rnd).name);
+
 c.name = 'Ève (prova) \\ Dàrio'; c.notes = 'riga uno\nriga due – “virgolette” €';
 c.picks = ['pick:1:0', 'pick:1:1', 'extra:2:0'];
 c.cyphers = [{ name: 'Pillola', level: '3', effect: 'Ripristina 4 punti' }];
 const pdf = TS.buildPDF(c);
 assert.ok(pdf.length > 5000);
 if (process.argv[2]) writeFileSync(process.argv[2], pdf);
+// Fascicolo: a colori e in bianco e nero, con la data di creazione nel codice a barre
+c.created = new Date(2026, 11, 19, 10, 30, 5).getTime();
+for (const bw of [false, true]) {
+  const d = Buffer.from(TS.buildDossier(c, { bw })).toString('latin1');
+  assert.ok(d.includes('(20261219103005)') && d.includes('Materiale di gioco per The Strange') && !d.includes('immaginaria'));
+}
 console.log(`OK: ${TS.types.length} tipi, ${TS.descriptors.length} descrittori, ${TS.foci.length} focus, PDF ${pdf.length} byte`);

@@ -1,4 +1,4 @@
-// Tipi: abilità automatiche ("auto") e abilità a scelta ("pick"), per grado.
+// Tipi: abilità automatiche ("auto") e abilità a scelta ("pick"), per livello.
 (function () {
   const reach = 'Oltre il limite|Reach Beyond|3I|P|Usi una volta l\'addestramento dato dal focus di un\'altra ricorsione (se l\'hai già usato là).';
   const trans = 'Traslazione|Translation||A|Partecipi al viaggio tra ricorsioni: puoi avviarlo, accelerarlo o facilitarlo. ';
@@ -101,7 +101,7 @@
       pick: {
         1: ['Mente chiusa|Closed Mind||P|Addestrato nelle difese di Intelletto; +2 Armatura contro i danni all\'Intelletto.',
           'Eccezione|Exception|1I|A|4 danni a una creatura a lunga distanza. I non nativi della ricorsione perdono anche il turno successivo.',
-          'Levitare creatura|Levitate Creature|2+I|A|Fai fluttuare creatura o oggetto (non più grande di te, livello fino a grado+2) a lunga distanza. 1 I e tiro diff. 2 per mantenerlo.',
+          'Levitare creatura|Levitate Creature|2+I|A|Fai fluttuare creatura o oggetto (non più grande di te, livello fino al tuo +2) a lunga distanza. 1 I e tiro diff. 2 per mantenerlo.',
           'Premonizione|Premonition|2I|A|Scopri un fatto casuale su persona o luogo, oppure il livello di una creatura.',
           'Frantumare|Shatter|2I|A|Fai esplodere un piccolo oggetto omogeneo: 1 danno in area immediata.'],
         2: ['Scudo di forza|Force Shield|2+I|A|+1 Armatura per 10 minuti; ogni livello di Impegno aggiunge 1.',
@@ -142,7 +142,7 @@
         4: ['Nube di materia|Matter Cloud|5I|A|Nube di detriti per 10 minuti: risorsa alle difese di Velocità; puoi usarla per 2 danni in area.'],
         5: ['Armatura dell\'atrocità|Armor of Atrocity|6+I|A|Brina infernale per un minuto: +5 Armatura; puoi scaricarne parte per 5 danni a chi ti colpisce.',
           'Dividere la mente|Divide Your Mind|7I|A|Per un minuto due azioni per turno (una sola può essere un attacco).',
-          'Polvere alla polvere|Dust to Dust|7I|A|Disintegri al tocco un oggetto non vivente più piccolo di te, di livello fino al tuo grado.'],
+          'Polvere alla polvere|Dust to Dust|7I|A|Disintegri al tocco un oggetto non vivente più piccolo di te, di livello non superiore al tuo.'],
         6: ['Fermare il tempo|Freeze Time|9I|A|Il tempo si ferma per un minuto nell\'area immediata, tranne per te.',
           'Passeggiata tra ricorsioni|Recursion Walk|9I|A|Trasli in una ricorsione sconosciuta di cui descrivi le caratteristiche.',
           'Setacciare i mondi|Sift the Worlds|5+I|A|Attiri da una ricorsione un oggetto ordinario secondo la tua descrizione.',

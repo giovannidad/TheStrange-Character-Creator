@@ -9,7 +9,7 @@ TS.focus('Risveglia i Sogni', 'Awakens Dreams', 'Ardeyn', 'Opzioni p. 32', false
   ['Camera dei sogni|Chamber of Dreams|8+I|A|Una stanza onirica con porte verso luoghi conosciuti.']
 ]);
 TS.focus('Lancia Incantesimi', 'Casts Spells', 'Ardeyn', 'Opzioni p. 36', false, 'Vesti esoteriche, penna e inchiostro, grimorio, bastone, appunti, 100 corone', [
-  ['Dardo arcano (incantesimo)|Arcane Flare Spell|1I|A|4 danni a lunga distanza, o +1 danno a un altro attacco. Un incantesimo pronto per grado.', 'Scudo magico (incantesimo)|Magic Shield Spell|1I|A|+1 Armatura per un\'ora.'],
+  ['Dardo arcano (incantesimo)|Arcane Flare Spell|1I|A|4 danni a lunga distanza, o +1 danno a un altro attacco. Un incantesimo pronto per livello.', 'Scudo magico (incantesimo)|Magic Shield Spell|1I|A|+1 Armatura per un\'ora.'],
   ['Raggio di confusione (incantesimo)|Ray of Confusion Spell|2I|A|1 danno che ignora l\'Armatura e bersaglio ostacolato fino al round dopo.', 'Serratura (incantesimo)|Lock Spell|2+I|A|Chiude magicamente porte e contenitori per un\'ora.'],
   ['Fioritura di fuoco (incantesimo)|Fire Bloom Spell|4+I|A|3 danni in un\'area di 3 m di raggio; 1 anche se manchi.', 'Evoca lupo d\'ombra (incantesimo)|Summon Umber Wolf Spell|4+I|A|Lupo d\'ombra per un minuto; obbedisce se applichi Impegno.'],
   ['Interrogare l\'anima (incantesimo)|Soul Interrogation Spell|5I|A|Scopri livello e debolezze; azioni contro di lui facilitate per mesi.', 'Protezione elementale (incantesimo)|Elemental Protection Spell|4+I|A|+5 Armatura contro un elemento per te e gli alleati vicini.'],

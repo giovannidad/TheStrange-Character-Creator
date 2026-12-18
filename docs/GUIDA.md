@@ -18,6 +18,14 @@ All'avvio una schermata mostra logo, nome e versione mentre l'app, se c'è conne
 
 **Genera a caso** crea un personaggio completo: scegli ricorsione, tipo e nazionalità del nome (italiana, inglese/americana, francese, tedesca, spagnola, giapponese) o lasci al caso, rigeneri finché vuoi, poi premi *Tieni*.
 
+**Altre ricorsioni:** quando ne aggiungi una dalla scheda, il focus è assegnato a caso tra quelli ammessi; puoi cambiarlo.
+
+**Fascicolo top secret:** *Azioni → Esporta fascicolo* (a colori o in bianco e nero, senza sfondo) crea il dossier della Fondazione con foto, codice a barre (data e ora di creazione della scheda) e valori modificabili. Il ritratto compare anche accanto al background nel PDF normale.
+
+**Cypher iniziali:** alla creazione il personaggio ne riceve tanti quanti può portarne, estratti a caso; il GM può cambiarli.
+
+**Cypher:** in *Zaino* c'è la lista completa del manuale base (nome, effetto, livello) con ricerca, oppure ne tiri uno a caso; livello ed eventuali sottotabelle sono tirati quando lo aggiungi.
+
 **Solo il nome:** puoi scriverlo a mano o generarlo (*Genera solo il nome*) durante la creazione, nella scheda *Storia* o nella finestra del personaggio casuale; su una scheda esistente c'è anche *Azioni → Cambia nome*.
 
 Vincoli applicati:

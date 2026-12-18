@@ -198,7 +198,7 @@ TS.focus('Elabora Informazioni', 'Processes Information', 'Ruk', 'p. 76', false,
 ]);
 TS.focus('Rigenera i Tessuti', 'Regenerates Tissue', 'Ruk', 'p. 76', false, 'Abiti di Ruk, armatura leggera, un\'arma, ombelicale, 70 bit', [
   ['Rigenerazione|Regeneration|1I|A|Recuperi 1d6+1 Velocità o Vigore (diff. 2, crescente fino al riposo di 10 ore).'],
-  ['Immunità alle tossine|Immune to Toxins||P|Immune a malattie e veleni fino al tuo grado; gli altri facilitati di due gradi.'],
+  ['Immunità alle tossine|Immune to Toxins||P|Immune a malattie e veleni fino al tuo livello; gli altri facilitati di due gradi.'],
   ['Indurre rigenerazione|Induce Regeneration|2I+3M|A|Trapianti carne: un alleato recupera 1d6 (diff. 3).'],
   ['Generare un carapace|Generate Carapace|4M|A|+2 Armatura per circa 10 minuti.'],
   ['Rigenerazione superiore|Greater Regeneration|6I|A|Vigore e Velocità al massimo (diff. 2, crescente).'],
@@ -219,6 +219,6 @@ TS.focus('Trasla', 'Translates', 'Speciale', 'p. 82', true, 'Abiti adatti alla r
   ['Oltre il limite migliorato|Improved Reach Beyond|1I|P|Ottieni Oltre il limite e lo attivi con 1 solo punto.'],
   ['Esperto di traslazione|Translation Savant||P|Puoi imitare il vantaggio di traslazione di qualsiasi tipo.'],
   ['Inseguire tra le finzioni|Follow Through Fiction||P|Specializzato nel seguire tracce tra ricorsioni.'],
-  ['Maestro della forma|Master of Form|5I|A|Per un\'ora usi un\'abilità (gradi 1-4) di un focus che hai avuto.'],
+  ['Maestro della forma|Master of Form|5I|A|Per un\'ora usi un\'abilità (livelli 1-4) di un focus che hai avuto.'],
   ['Il viaggiatore|The Traveler||P|Per un giorno dopo l\'arrivo: +1 ai vantaggi e recuperi raddoppiati.']
 ]);

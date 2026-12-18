@@ -20,8 +20,8 @@
       mod: { M: 0, S: 0, I: 0, eM: 0, eS: 0, eI: 0, arm: 0, cyp: 0, effort: 0 },
       spent: { M: 0, S: 0, I: 0, L: 0 },     // punti persi/spesi dalle riserve
       damage: 0, recoveries: [false, false, false, false, false], xp: 0,
-      picks: [],                             // chiavi "gruppo:grado:indice" delle abilità di tipo scelte
-      skills: [], choices: {}, gmDrag: false, cyphers: [], artifacts: '', custom: [],
+      picks: [],                             // chiavi "gruppo:livello:indice" delle abilità di tipo scelte
+      skills: [], choices: {}, gmDrag: false, cyphers: [], artifacts: '', custom: [], created: Date.now(),
       forms: [form], activeForm: form.id,
       origin: '', background: '', notes: '', portrait: ''
     };
@@ -32,7 +32,7 @@
   R.form = function (c) { return byId(c.forms, c.activeForm) || c.forms[0]; };
   R.focus = function (c) { return byId(TS.foci, R.form(c).focusId) || null; };
 
-  // Ogni 4 avanzamenti (uno per tipo) si sale di grado.
+  // Ogni 4 avanzamenti (uno per tipo) si sale di livello.
   R.tier = function (c) { return Math.min(6, 1 + Math.floor(c.bought.length / 4)); };
   R.currentAdvances = function (c) {
     const done = c.bought.length >= 20 ? c.bought.slice(20) : c.bought.slice(Math.floor(c.bought.length / 4) * 4);
@@ -46,7 +46,7 @@
     return type[p[0]] && type[p[0]][p[1]] && type[p[0]][p[1]][Number(p[2])];
   };
 
-  // Scelte di tipo concesse: 2 al grado 1, poi 1 per grado, più quelle comprate.
+  // Scelte di tipo concesse: 2 al livello 1, poi 1 per livello, più quelle comprate.
   R.picksAllowed = function (c) {
     return 1 + R.tier(c) + c.bought.filter(function (b) { return b.kind === 'skill' && b.alt === 'power'; }).length;
   };
@@ -149,6 +149,7 @@
       if (!Array.isArray(c[k])) c[k] = R.newCharacter()[k];
     });
     if (!byId(c.forms, c.activeForm)) c.activeForm = c.forms[0].id;
+    c.created = Number(raw.created) || 0;   // schede vecchie: fissata alla prima esportazione
     return c;
   };
 

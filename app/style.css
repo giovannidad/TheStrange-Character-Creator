@@ -3,6 +3,7 @@
   --txt: #ece9f5; --mut: #a59fbd; --acc: #8f6bff; --acc2: #35d0c0; --warn: #ffb347; --bad: #ff6b7d;
   --M: #ff8a65; --S: #4fd18b; --I: #64b5ff;
   --tabh: 62px;
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--txt); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -107,6 +108,13 @@ main { width: 100%; flex: 1; }
 .namegen { margin-top: 8px; }
 .namegen select { width: auto; flex: 1 1 140px; }
 .namegen button { flex: 1 1 140px; }
+ul.list li.cypher { display: block; }
+li.cypher .row { flex-wrap: nowrap; }
+li.cypher .row input:not(.grow) { width: 62px; flex: none; }
+li.cypher textarea { margin-top: 6px; min-height: 106px; }
+.cylist { display: grid; gap: 8px; margin: 10px 0; max-height: 52vh; overflow: auto; }
+.cylist .card { flex: none; }
+.card[hidden] { display: none; }
 footer#foot { align-self: flex-end; padding: 0 14px; font-size: .74rem; color: var(--mut); text-align: right; }
 footer#foot a { color: var(--acc2); }
 footer#foot button { margin-left: 8px; }

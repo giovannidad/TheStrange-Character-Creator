@@ -61,6 +61,15 @@
     }).join('');
   }
 
+  // Focus a caso tra quelli ammessi, evitando se possibile quelli delle altre ricorsioni.
+  function randomFocus(c, form) {
+    const allowed = TS.foci.filter(function (f) { return R.focusAllowed(c, form, f); });
+    const fresh = allowed.filter(function (f) { return !c.forms.some(function (o) { return o.focusId === f.id; }); });
+    const list = fresh.length ? fresh : allowed;
+    form.focusId = list.length ? list[Math.floor(Math.random() * list.length)].id : '';
+    form.autoFocus = true;
+  }
+
   const gmDragBox = function (c) {
     return '<label class="check"><input type="checkbox" data-gmdrag' + (c.gmDrag ? ' checked' : '') + '> Il GM consente focus trascinabili (D) di altre ricorsioni</label>';
   };
@@ -91,7 +100,7 @@
     }
     return '<article class="card ' + (a.source === 'focus' ? 'focus' : a.source === 'custom' ? 'custom' : 'tipo') + '">' +
       '<div><h3>' + esc(a.name) + '</h3>' + (a.en ? '<div class="en">' + esc(a.en) + (a.page ? ' · ' + esc(a.page) : '') + '</div>' : '') + '</div>' +
-      '<div class="tags"><span class="tag">' + src + (a.tier ? ' · grado ' + a.tier : '') + '</span><span class="tag">' + (a.kind === 'A' ? 'Azione' : 'Passiva') + '</span>' +
+      '<div class="tags"><span class="tag">' + src + (a.tier ? ' · livello ' + a.tier : '') + '</span><span class="tag">' + (a.kind === 'A' ? 'Azione' : 'Passiva') + '</span>' +
       (cost ? '<span class="tag cost">' + cost + '</span>' : '') + '</div>' +
       '<p>' + esc(a.text) + '</p>' + btn +
       (a.source === 'custom' && usable ? '<button class="sm danger ghost" data-act="del-custom" data-id="' + a.key.split(':')[1] + '">Elimina carta</button>' : '') +
@@ -109,7 +118,7 @@
     $('#tabs').innerHTML = '';
     const list = db.chars.map(function (c) {
       return '<button class="card tipo" data-act="open" data-id="' + c.id + '"><h3>' + esc(c.name || 'Senza nome') + '</h3>' +
-        '<p>' + sentence(c) + '</p><div class="tags"><span class="tag">Grado ' + R.tier(c) + '</span><span class="tag">' + esc(R.form(c).recursion) + '</span></div></button>';
+        '<p>' + sentence(c) + '</p><div class="tags"><span class="tag">Livello ' + R.tier(c) + '</span><span class="tag">' + esc(R.form(c).recursion) + '</span></div></button>';
     }).join('');
     $('#view').innerHTML =
       (db.chars.length ? '' : '<div class="hero"><h3>Nessun ricorsore, per ora</h3><p class="mut">Crea un personaggio o apri un file JSON salvato.</p></div>') +
@@ -161,7 +170,7 @@
         }).join('') + '</div>' : '');
     } else {
       const ch = choicesHTML(c);
-      html = (ch ? '<div class="panel"><h2>Scelte richieste</h2>' + ch + '</div>' : '') + '<p class="mut">Scegli ' + R.picksAllowed(c) + ' ' + type.powers.toLowerCase() + ' di primo grado: ' + c.picks.length + ' scelte.</p>' + pickCards(c, 1);
+      html = (ch ? '<div class="panel"><h2>Scelte richieste</h2>' + ch + '</div>' : '') + '<p class="mut">Scegli ' + R.picksAllowed(c) + ' ' + type.powers.toLowerCase() + ' di primo livello: ' + c.picks.length + ' scelte.</p>' + pickCards(c, 1);
     }
     $('#view').innerHTML = html + '<div class="row" style="margin-top:14px">' +
       (step ? '<button class="grow" data-act="step" data-d="-1">Indietro</button>' : '') +
@@ -183,7 +192,7 @@
     const type = R.type(c), full = c.picks.length >= R.picksAllowed(c);
     let html = '';
     for (let t = 1; t <= maxTier; t++) {
-      html += '<h2>Grado ' + t + '</h2><div class="cards" style="margin-bottom:12px">' + ['pick', 'extra'].map(function (g) {
+      html += '<h2>Livello ' + t + '</h2><div class="cards" style="margin-bottom:12px">' + ['pick', 'extra'].map(function (g) {
         return type[g][t].map(function (a, i) {
           const key = R.pickKey(g, t, i), on = c.picks.indexOf(key) >= 0;
           const cost = R.costLabel(a.cost);
@@ -202,7 +211,7 @@
   function sheet() {
     const c = cur();
     if (!c) { ui.screen = 'home'; return home(); }
-    header(c.name || 'Senza nome', sentence(c) + ' · grado ' + R.tier(c), true);
+    header(c.name || 'Senza nome', sentence(c) + ' · livello ' + R.tier(c), true);
     $('#top').insertAdjacentHTML('beforeend', '<button class="sm" data-act="menu" aria-haspopup="dialog">☰ Azioni</button>');
     $('#tabs').innerHTML = TABS.map(function (t) {
       return '<button class="' + (ui.tab === t[0] ? 'on' : '') + '" data-act="tab" data-id="' + t[0] + '"><i aria-hidden="true">' + t[1] + '</i>' + t[2] + '</button>';
@@ -286,9 +295,11 @@
       return '<li><span>' + esc(a.name) + '</span><b>+' + a.armor + '</b><button class="sm ghost danger" data-act="del" data-list="form.armor" data-i="' + i + '" aria-label="Elimina">✕</button></li>';
     }).join('') + '</ul><select id="addarmor" aria-label="Aggiungi armatura dal listino"><option value="">+ dal listino…</option>' + items(eq.armor) + '</select></div>';
     const cyph = '<div class="panel"><h2>Cypher · ' + c.cyphers.length + ' di ' + s.cyphers + '</h2><ul class="list">' + c.cyphers.map(function (x, i) {
-      return '<li><span><input data-bind="cyphers.' + i + '.name" value="' + esc(x.name) + '" placeholder="Nome" aria-label="Nome cypher"><input data-bind="cyphers.' + i + '.effect" value="' + esc(x.effect) + '" placeholder="Effetto" aria-label="Effetto"></span>' +
-        '<input data-bind="cyphers.' + i + '.level" value="' + esc(x.level) + '" placeholder="Liv." aria-label="Livello" style="width:64px"><button class="sm ghost danger" data-act="del" data-list="cyphers" data-i="' + i + '" aria-label="Elimina">✕</button></li>';
-    }).join('') + '</ul><button data-act="add-cypher">+ Cypher</button>' + (c.cyphers.length > s.cyphers ? '<p style="color:var(--bad)">Hai superato il limite.</p>' : '') + '</div>';
+      return '<li class="cypher"><div class="row"><input class="grow" data-bind="cyphers.' + i + '.name" value="' + esc(x.name) + '" placeholder="Nome" aria-label="Nome cypher">' +
+        '<input data-bind="cyphers.' + i + '.level" value="' + esc(x.level) + '" placeholder="Liv." aria-label="Livello del cypher"><button class="sm ghost danger" data-act="del" data-list="cyphers" data-i="' + i + '" aria-label="Elimina">✕</button></div>' +
+        '<textarea data-bind="cyphers.' + i + '.effect" placeholder="Effetto" aria-label="Effetto">' + esc(x.effect) + '</textarea></li>';
+    }).join('') + '</ul><div class="row"><button class="grow" data-act="cypher-list">Lista dei cypher</button><button class="grow" data-act="random-cypher">🎲 A caso</button><button class="grow" data-act="add-cypher">+ Vuoto</button></div>' +
+      (c.cyphers.length > s.cyphers ? '<p style="color:var(--bad)">Hai superato il limite.</p>' : '') + '</div>';
     const gear = '<div class="panel"><h2>Zaino (' + esc(form.recursion) + ')</h2>' + (f ? '<p class="mut">Dal focus: ' + esc(f.equip) + '</p>' : '') +
       field('Denaro (' + eq.money + ')', 'form.money', form.money) + area('Equipaggiamento', 'form.gear', form.gear) + area('Artefatti', 'artifacts', c.artifacts) + '</div>';
     return '<div class="grid">' + weapons + armor + cyph + gear + '</div>';
@@ -297,13 +308,13 @@
   const ADV = [['pool', 'Accrescere le capacità', '+4 punti alle riserve'], ['edge', 'Verso la perfezione', '+1 a un Vantaggio'], ['effort', 'Impegno extra', '+1 Impegno'], ['skill', 'Abilità (o alternativa)', 'Addestramento, nuovo potere, recupero…']];
   function tabGrowth(c) {
     const have = R.currentAdvances(c), tier = R.tier(c);
-    const buy = '<div class="panel"><h2>Grado ' + tier + (tier < 6 ? ' → ' + (tier + 1) : ' (massimo)') + '</h2><div class="row">' + field('Punti esperienza', 'xp', c.xp, 'number') + '</div>' +
-      '<p class="mut">Ogni avanzamento costa 4 PE. Acquistati tutti e quattro, sali di grado.</p><ul class="list">' + ADV.map(function (a) {
+    const buy = '<div class="panel"><h2>Livello ' + tier + (tier < 6 ? ' → ' + (tier + 1) : ' (massimo)') + '</h2><div class="row">' + field('Punti esperienza', 'xp', c.xp, 'number') + '</div>' +
+      '<p class="mut">Ogni avanzamento costa 4 PE. Acquistati tutti e quattro, sali di livello.</p><ul class="list">' + ADV.map(function (a) {
         const done = have.indexOf(a[0]) >= 0;
         return '<li><span><b>' + a[1] + '</b><br><span class="mut">' + a[2] + '</span></span><button class="sm' + (done ? '' : ' primary') + '" data-act="buy" data-id="' + a[0] + '"' + (done ? ' disabled' : '') + '>' + (done ? '✓' : '4 PE') + '</button></li>';
       }).join('') + '</ul></div>';
     const hist = '<div class="panel"><h2>Storico</h2><ul class="list">' + c.bought.map(function (b, i) {
-      return '<li><span>Grado ' + (Math.floor(i / 4) + 1) + ': ' + esc(b.note) + '</span></li>';
+      return '<li><span>Livello ' + (Math.floor(i / 4) + 1) + ': ' + esc(b.note) + '</span></li>';
     }).join('') + '</ul>' + (c.bought.length ? '<button class="sm ghost danger" data-act="undo">Annulla l\'ultimo</button>' : '<p class="mut">Nessun avanzamento.</p>') + '</div>';
     const mods = '<div class="panel"><h2>Modifiche manuali</h2><p class="mut">Per bonus da oggetti, scelte del GM o abilità condizionali.</p><div class="fields">' +
       [['mod.M', 'Vigore'], ['mod.S', 'Velocità'], ['mod.I', 'Intelletto'], ['mod.eM', 'Vant. Vigore'], ['mod.eS', 'Vant. Velocità'], ['mod.eI', 'Vant. Intelletto'], ['mod.arm', 'Armatura'], ['mod.cyp', 'Cypher'], ['mod.effort', 'Impegno']].map(function (m) {
@@ -358,6 +369,35 @@
     download(name + '.json', JSON.stringify({ app: 'ricorsore', version: 1, characters: chars }, null, 2), 'application/json');
   }
 
+  // Il codice a barre del fascicolo è la data di creazione: alle schede vecchie si assegna ora.
+  function exportDossier(bw) {
+    $('#dlg').close();
+    const c = cur();
+    if (!c.created) { c.created = Date.now(); save(); }
+    const send = function (portrait) {
+      download(pdfName(c.name).replace(/\.pdf$/, bw ? ' - Fascicolo BN.pdf' : ' - Fascicolo.pdf'), TS.buildDossier(c, { bw: bw, portrait: portrait }), 'application/pdf');
+    };
+    if (bw && c.portrait) toJpeg(c.portrait, true, send); else send(c.portrait);
+  }
+  // Ridisegna un'immagine come JPEG, se serve in toni di grigio.
+  function toJpeg(src, gray, done) {
+    const img = new Image();
+    img.onload = function () {
+      const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+      cv.width = img.width; cv.height = img.height;
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+      ctx.drawImage(img, 0, 0);
+      if (gray) {
+        const px = ctx.getImageData(0, 0, cv.width, cv.height), d = px.data;
+        for (let i = 0; i < d.length; i += 4) d[i] = d[i + 1] = d[i + 2] = d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114;
+        ctx.putImageData(px, 0, 0);
+      }
+      done(cv.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = function () { done(''); };
+    img.src = src;
+  }
+
   function importJSON(text) {
     const data = JSON.parse(text);
     const list = data && data.app === 'ricorsore' && Array.isArray(data.characters) ? data.characters : null;
@@ -367,6 +407,7 @@
       const c = R.normalize(raw);
       // Il ritratto deve essere un'immagine incorporata, non un indirizzo esterno.
       if (!/^data:image\//.test(c.portrait)) c.portrait = '';
+      else if (!/^data:image\/jpeg/.test(c.portrait)) toJpeg(c.portrait, false, function (url) { c.portrait = url; save(); });
       c.id = String(c.id).replace(/[^\w-]/g, '') || R.uid();
       c.forms.forEach(function (f) {
         const old = f.id;
@@ -418,17 +459,32 @@
       '<div class="row namegen">' + nationSelect('rnat') + '<button data-act="rename-random">🎲 Solo il nome</button></div>' +
       '<p>' + sentence(c) + '</p>' +
       '<p class="mut">' + STATS.map(function (k) { return TS.stats[k] + ' ' + s.pool[k]; }).join(' · ') + '<br>Abilità: ' +
-      R.skills(c).filter(function (k) { return k.sign; }).map(function (k) { return k.sign + ' ' + esc(k.name); }).join(', ') + '<br>Poteri: ' + esc(powers.join(', ')) + '</p>' +
+      R.skills(c).filter(function (k) { return k.sign; }).map(function (k) { return k.sign + ' ' + esc(k.name); }).join(', ') + '<br>Poteri: ' + esc(powers.join(', ')) +
+      '<br>Cypher: ' + c.cyphers.map(function (x) { return esc(x.name) + ' (liv. ' + esc(x.level) + ')'; }).join(', ') + '</p>' +
       '<div class="row"><button class="grow" data-act="close">Annulla</button><button class="grow" data-act="reroll">🎲 Rigenera</button><button class="primary grow" data-act="keep-random">Tieni</button></div>';
     if (!dlg.open) dlg.showModal();
   }
+
+  // Catalogo dei cypher: nome, livello, effetto, con ricerca.
+  function cypherDialog() {
+    const dlg = $('#dlg');
+    dlg.innerHTML = '<h3>Lista dei cypher</h3><p class="mut">Il livello si tira quando aggiungi il cypher; puoi modificarlo.</p>' +
+      '<input id="cyfind" type="search" placeholder="Cerca per nome o effetto" aria-label="Cerca un cypher">' +
+      '<div class="cylist">' + TS.cyphers.map(function (x, i) {
+        return '<article class="card custom"><h3>' + esc(x.name) + '</h3><div class="en">' + esc(x.en) + '</div>' +
+          '<div class="tags"><span class="tag cost">Livello 1d6' + (x.bonus ? ' + ' + x.bonus : '') + '</span></div><p>' + esc(x.text) + '</p>' +
+          '<button class="sm primary" data-act="take-cypher" data-i="' + i + '">Aggiungi</button></article>';
+      }).join('') + '</div><button data-act="close">Chiudi</button>';
+    dlg.showModal();
+  }
+  function addCypher(x) { cur().cyphers.push(x); save(); render(); toast(x.name + ' (livello ' + x.level + ') aggiunto.'); }
 
   function buyDialog(c, kind) {
     const dlg = $('#dlg');
     let body = '';
     if (kind === 'pool') body = '<p>Distribuisci 4 punti.</p><div class="fields">' + STATS.map(function (k) { return '<label>' + TS.stats[k] + '<input type="number" inputmode="numeric" min="0" max="4" id="adv' + k + '" value="0"></label>'; }).join('') + '</div>';
     if (kind === 'edge') body = '<label>Vantaggio da aumentare<select id="advstat">' + STATS.map(function (k) { return opt(k, TS.stats[k], ''); }).join('') + '</select></label>';
-    if (kind === 'skill') body = '<label>Cosa prendi<select id="advalt">' + opt('skill', 'Addestramento in un\'abilità', '') + opt('power', 'Nuovo potere del tipo (grado pari o inferiore)', '') + opt('recovery', '+2 ai tiri di recupero', '') + opt('armor', 'Costi dell\'armatura ridotti di 1', '') + '</select></label><label>Nome dell\'abilità<input id="advname"></label>';
+    if (kind === 'skill') body = '<label>Cosa prendi<select id="advalt">' + opt('skill', 'Addestramento in un\'abilità', '') + opt('power', 'Nuovo potere del tipo (livello pari o inferiore)', '') + opt('recovery', '+2 ai tiri di recupero', '') + opt('armor', 'Costi dell\'armatura ridotti di 1', '') + '</select></label><label>Nome dell\'abilità<input id="advname"></label>';
     if (kind === 'effort') body = '<p>Il tuo Impegno aumenta di 1.</p>';
     dlg.innerHTML = '<h3>Avanzamento (4 PE)</h3>' + body + (c.xp < 4 ? '<p style="color:var(--warn)">Hai solo ' + c.xp + ' PE: verrà registrato comunque.</p>' : '') +
       '<div class="row" style="margin-top:12px"><button class="grow" data-act="close">Annulla</button><button class="primary grow" data-act="confirm-buy" data-id="' + kind + '">Conferma</button></div>';
@@ -465,7 +521,7 @@
     c.xp = Math.max(0, c.xp - 4);
     $('#dlg').close();
     save(); render();
-    if (R.tier(c) > before) toast('Sei salito al grado ' + R.tier(c) + '! Controlla i nuovi poteri.');
+    if (R.tier(c) > before) toast('Sei salito al livello ' + R.tier(c) + '! Controlla i nuovi poteri.');
   }
 
   const ACT = {
@@ -500,6 +556,7 @@
     menu: function () {
       const dlg = $('#dlg');
       dlg.innerHTML = '<h3>Azioni</h3><div class="menu"><button class="primary" data-act="pdf">Esporta PDF compilabile</button>' +
+        '<button data-act="dossier">Esporta fascicolo top secret</button><button data-act="dossier-bw">Fascicolo in bianco e nero</button>' +
         '<button data-act="rename">Cambia nome</button>' +
         '<button data-act="export">Salva JSON</button><button data-act="dup">Duplica personaggio</button>' +
         '<button class="danger" data-act="delete">Elimina personaggio</button><button class="ghost" data-act="close">Chiudi</button></div>' +
@@ -512,6 +569,8 @@
       const c = cur();
       download(pdfName(c.name), TS.buildPDF(c), 'application/pdf');
     },
+    dossier: function () { exportDossier(false); },
+    'dossier-bw': function () { exportDossier(true); },
     'pick-type': function (el) { const c = target(); if (c.typeId !== el.dataset.id) { c.typeId = el.dataset.id; c.picks = []; } render(); },
     'pick-desc': function (el) { target().descriptorId = el.dataset.id; render(); },
     free: function (el) { const c = target(); c.free[el.dataset.k] += Number(el.dataset.d); render(); },
@@ -525,6 +584,7 @@
         const missing = R.missingChoices(c)[0];
         if (missing) return toast('Completa (senza ripetizioni): ' + missing.label + '.');
         if (c.picks.length < R.picksAllowed(c)) return toast('Scegli ' + R.picksAllowed(c) + ' ' + R.type(c).powers.toLowerCase() + '.');
+        TS.startingCyphers(c);
         db.chars.push(c); db.current = c.id; ui.wizard = null; ui.tab = 'scheda'; save(); return go('sheet');
       }
       w.step += d; render(); window.scrollTo(0, 0);
@@ -552,8 +612,8 @@
     'add-form': function () {
       const c = cur(), used = c.forms.map(function (f) { return f.recursion; });
       const f = R.newForm(TS.recursions.find(function (r) { return used.indexOf(r) < 0; }) || 'Altra ricorsione');
-      c.forms.push(f); c.activeForm = f.id; save(); render();
-      toast('Scegli il focus per la nuova ricorsione.');
+      c.forms.push(f); c.activeForm = f.id; randomFocus(c, f); save(); render();
+      toast('Focus assegnato a caso: ' + R.focus(c).name + '. Puoi cambiarlo.');
     },
     'del-form': function () {
       const c = cur();
@@ -571,6 +631,9 @@
       if (!name) return toast('Scrivi il nome dell\'arma.');
       R.form(cur()).weapons.push({ name: name, damage: Number($('#wdmg').value) || 0, note: '' }); save(); render();
     },
+    'cypher-list': cypherDialog,
+    'random-cypher': function () { addCypher(TS.randomCypher()); },
+    'take-cypher': function (el) { $('#dlg').close(); addCypher(TS.makeCypher(TS.cyphers[Number(el.dataset.i)])); },
     'add-cypher': function () { cur().cyphers.push({ name: '', level: '', effect: '' }); save(); render(); },
     del: function (el) {
       const c = cur(), path = el.dataset.list;
@@ -613,7 +676,7 @@
     dup: function () {
       $('#dlg').close();
       const copy = R.normalize(JSON.parse(JSON.stringify(cur())));
-      copy.id = R.uid(); copy.name = (copy.name || 'Senza nome') + ' (copia)';
+      copy.id = R.uid(); copy.created = Date.now(); copy.name = (copy.name || 'Senza nome') + ' (copia)';
       db.chars.push(copy); db.current = copy.id; save(); render(); toast('Copia creata.');
     },
     'delete': function () {
@@ -633,6 +696,11 @@
   document.addEventListener('input', function (e) {
     const el = e.target, path = el.dataset && el.dataset.bind;
     if (el.id === 'rname') { ui.random.name = el.value; return; }
+    if (el.id === 'cyfind') {
+      const q = el.value.trim().toLowerCase();
+      document.querySelectorAll('.cylist article').forEach(function (card) { card.hidden = card.textContent.toLowerCase().indexOf(q) < 0; });
+      return;
+    }
     if (el.dataset && el.dataset.choice) {
       target().choices[el.dataset.choice] = el.value;
       if (ui.screen === 'sheet') save();
@@ -643,6 +711,9 @@
     let v = el.value;
     if (el.type === 'number') v = parseInt(v, 10) || 0;
     setPath(c, path, v);
+    // Un focus scelto a mano resta; quello casuale segue la ricorsione se non è più ammesso.
+    if (path === 'form.focusId') delete R.form(c).autoFocus;
+    if (path === 'form.recursion' && R.form(c).autoFocus && (!R.focus(c) || !R.focusAllowed(c, R.form(c), R.focus(c)))) randomFocus(c, R.form(c));
     if (ui.screen === 'sheet') save();
   });
 

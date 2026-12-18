@@ -3,7 +3,7 @@ importScripts('js/version.js');
 const VERSION = 'ricorsore-' + self.APP_VERSION;
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/version.js', 'js/data-base.js', 'js/data-types.js', 'js/data-descriptors.js', 'js/data-foci-core.js', 'js/data-foci-extra.js',
-  'js/data-equip.js', 'js/rules.js', 'js/generator.js', 'js/pdf.js', 'js/app.js',
+  'js/data-equip.js', 'js/data-cyphers.js', 'js/rules.js', 'js/generator.js', 'js/pdf.js', 'js/dossier.js', 'js/app.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
