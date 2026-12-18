@@ -93,3 +93,9 @@ dialog::backdrop { background: rgba(0,0,0,.65); }
 #dlg .row > button { white-space: nowrap; }
 .menu { display: grid; gap: 8px; margin: 12px 0 4px; }
 header#top > button { flex: none; white-space: nowrap; }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+main { width: 100%; flex: 1; }
+footer#foot { align-self: flex-end; padding: 0 14px; font-size: .74rem; color: var(--mut); text-align: right; }
+footer#foot a { color: var(--acc2); }
+footer#foot button { margin-left: 8px; }
+body:has(nav#tabs:empty) { padding-bottom: calc(env(safe-area-inset-bottom) + 8px); }

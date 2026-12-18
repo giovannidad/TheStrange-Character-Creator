@@ -12,6 +12,8 @@ Open https://giovannidad.github.io/TheStrange-Character-Creator/
 - **Android (Chrome):** menu > Install app
 - **Desktop (Chrome, Edge):** install icon in the address bar
 
+The app updates itself at startup when online. Version and author are shown at the bottom right.
+
 ## Create a character
 
 *Crea manualmente* walks through five steps: identity and type, pools (6 points), descriptor, focus, powers and required choices.

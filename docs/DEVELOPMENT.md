@@ -31,8 +31,9 @@ Plain HTML, CSS and JavaScript: no libraries, no build step.
 ## Deployment
 
 On every push to `main`, GitHub Actions runs the checks and publishes `app/` to GitHub Pages.
-**Change `VERSION` in `app/sw.js` before pushing**, or devices keep using the old copy.
-New app files must also be added to the `FILES` list there.
+**Change the number in `app/js/version.js` before pushing**, or devices keep using the old copy.
+The app looks for updates at startup and installs them by itself.
+New app files must also be added to the `FILES` list in `app/sw.js`.
 
 ## Rulebooks
 

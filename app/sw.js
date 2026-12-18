@@ -1,7 +1,8 @@
-// Funziona offline. Cambia VERSIONE a ogni modifica dei file.
-const VERSION = 'ricorsore-v5';
+// Funziona offline. La versione sta in js/version.js: cambiala a ogni modifica dei file.
+importScripts('js/version.js');
+const VERSION = 'ricorsore-' + self.APP_VERSION;
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest',
-  'js/data-base.js', 'js/data-types.js', 'js/data-descriptors.js', 'js/data-foci-core.js', 'js/data-foci-extra.js',
+  'js/version.js', 'js/data-base.js', 'js/data-types.js', 'js/data-descriptors.js', 'js/data-foci-core.js', 'js/data-foci-extra.js',
   'js/data-equip.js', 'js/rules.js', 'js/generator.js', 'js/pdf.js', 'js/app.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
@@ -15,5 +16,5 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then((hit) => hit || fetch(e.request)));
+  e.respondWith(caches.open(VERSION).then((c) => c.match(e.request, { ignoreSearch: true })).then((hit) => hit || fetch(e.request)));
 });

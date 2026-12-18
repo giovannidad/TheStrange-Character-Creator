@@ -13,7 +13,10 @@
     try {
       const raw = JSON.parse(localStorage.getItem(KEY));
       return { chars: (raw && raw.chars || []).map(R.normalize), current: raw && raw.current };
-    } catch (e) { return { chars: [], current: null }; }
+    } catch (e) {
+      try { localStorage.setItem(KEY + '.recupero-' + Date.now(), localStorage.getItem(KEY)); } catch (err) { /* memoria non disponibile */ }
+      return { chars: [], current: null };
+    }
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(db)); }
@@ -664,6 +667,29 @@
     img.src = url;
   }
 
+  $('#foot').innerHTML = 'v' + esc(self.APP_VERSION) + ' · <a href="https://www.giovannidaddabbo.com" target="_blank" rel="noopener">Giovanni D\'Addabbo</a>' +
+    ' <button class="sm primary" id="update" hidden>Aggiorna ora</button>';
+  $('#update').addEventListener('click', function () { location.reload(); });
   render();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+
+  // Chiede al browser di non cancellare i personaggi quando lo spazio scarseggia.
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+
+  // Aggiornamenti: si cercano all'avvio e quando si torna sull'app.
+  if ('serviceWorker' in navigator) {
+    const hadWorker = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (!hadWorker || reloading) return;   // alla prima installazione non serve ricaricare
+      // Creazione o finestra aperta: non si interrompe, decide l'utente.
+      if (ui.wizard || $('#dlg').open) { $('#update').hidden = false; toast('Aggiornamento pronto.'); return; }
+      reloading = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+      const check = function () { reg.update().catch(function () {}); };
+      check();
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
+    }).catch(function () {});
+  }
 })();

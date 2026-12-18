@@ -31,8 +31,9 @@ Costo: `1I`, `2+I`, `6I+2M` (M Vigore, S Velocità, I Intelletto). Bonus: ad ese
 ## Pubblicazione
 
 A ogni push su `main`, GitHub Actions esegue i controlli e pubblica `app/` su GitHub Pages.
-**Prima del push cambia `VERSION` in `app/sw.js`**, altrimenti i dispositivi continuano a usare la copia vecchia.
-I file aggiunti all'app vanno anche nell'elenco `FILES` dello stesso file.
+**Prima del push cambia il numero in `app/js/version.js`**, altrimenti i dispositivi continuano a usare la copia vecchia.
+L'app cerca gli aggiornamenti all'avvio e li installa da sola.
+I file aggiunti all'app vanno anche nell'elenco `FILES` di `app/sw.js`.
 
 ## Manuali
 
