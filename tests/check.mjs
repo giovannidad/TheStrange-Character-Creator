@@ -13,7 +13,7 @@ const checkAbility = (a, where) => {
 };
 for (const t of TS.types) for (const g of ['auto', 'pick', 'extra']) for (let n = 1; n <= 6; n++) t[g][n].forEach((a) => checkAbility(a, t.id));
 for (const f of TS.foci) for (let n = 1; n <= 6; n++) {
-  assert.ok(f.tiers[n].length, `${f.id}: livello ${n} vuoto`);
+  assert.ok(f.tiers[n].length, `${f.id}: rango ${n} vuoto`);
   f.tiers[n].forEach((a) => checkAbility(a, f.id));
 }
 assert.equal(new Set(TS.foci.map((f) => f.id)).size, TS.foci.length, 'id focus duplicati');

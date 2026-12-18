@@ -1,9 +1,9 @@
-// Cypher del manuale base (tabella d100). Sintesi: per le regole fa fede il manuale.
+// Crypto del manuale base (tabella d100). Sintesi: per le regole fa fede il manuale.
 // Riga: d100 da|a|nome|name|bonus al livello (1d6 + bonus)|effetto
 (function () {
   const RAGGIO = 'Raggio fino a 60 m: ';
   TS.cyphers = [
-    '1|1|Trappola di sospensione|Abeyance Trap|1|Attacco a distanza (portata breve) contro una creatura di livello pari o inferiore al cypher: smette di esistere per un’ora, poi torna senza ricordo del tempo perso. Non agisce su chi è privo della scintilla.',
+    '1|1|Trappola di sospensione|Abeyance Trap|1|Attacco a distanza (portata breve) contro una creatura di livello pari o inferiore al crypto: smette di esistere per un’ora, poi torna senza ricordo del tempo perso. Non agisce su chi è privo della scintilla.',
     '2|2|Ladro di anni|Age Taker|4|In sette giorni ringiovanisci di un numero di anni pari al triplo del livello, senza scendere sotto i 23.',
     '3|4|Analettico|Analeptic|2|Recuperi nella riserva di Velocità punti pari al livello.',
     '5|5|Antidoto|Antidote|2|Termina un veleno, una paralisi o una malattia in corso.',
@@ -12,21 +12,21 @@
     '8|8|Oscuramento|Blackout|2|Un’area a portata immediata diventa impermeabile dall’esterno a vista, udito, scrutamento e sorveglianza.',
     '9|9|Rimuovi condizione|Condition Remover|3|Cura un singolo caso di un disturbo (tira 1d20); non impedisce ricadute.',
     '10|10|Contestualizzatore|Contextualizer|2|Esplode a raggio immediato: chi è arrivato da un varco inapposito viene tradotto nella ricorsione attuale; oggetti e creature senza scintilla tornano nella loro ricorsione.',
-    '11|11|Attivatore condizionale|Contingent Activator|2|Collegato a un altro cypher, lo attiva quando si verifica la condizione che hai stabilito. Fino ad allora conta nel limite.',
+    '11|11|Attivatore condizionale|Contingent Activator|2|Collegato a un altro crypto, lo attiva quando si verifica la condizione che hai stabilito. Fino ad allora conta nel limite.',
     '12|14|Curativo|Curative|2|Recuperi nella riserva di Vigore punti pari al livello.',
     '15|15|Portamalocchio|Curse Bringer|1|Dato a chi ne ignora la natura: il suo prossimo compito importante è ostacolato di tre gradi.',
     '16|16|Scurovisione|Darksight|0|Vedi al buio per otto ore.',
-    '17|17|Modulo letale|Death Module|0|Su un’arma per un minuto: quando colpisce un PNG di livello pari o inferiore al cypher puoi tirare un secondo attacco; se riesce lo uccidi. Un PG scende di un passaggio sulla traccia dei danni.',
+    '17|17|Modulo letale|Death Module|0|Su un’arma per un minuto: quando colpisce un PNG di livello pari o inferiore al crypto puoi tirare un secondo attacco; se riesce lo uccidi. Un PG scende di un passaggio sulla traccia dei danni.',
     '18|18|Modulo di travestimento|Disguise Module|2|Per un’ora assumi le fattezze di una persona con cui hai interagito: travestirti da lei è facilitato di due gradi.',
-    '19|19|Condensatore drenante|Draining Capacitor|2|Drena l’energia di un oggetto collegato. La carica si usa come granata (danni pari al livello), per ricaricare o potenziare un cypher o un artefatto, o per darti 1d10 punti di Intelletto.',
+    '19|19|Condensatore drenante|Draining Capacitor|2|Drena l’energia di un oggetto collegato. La carica si usa come granata (danni pari al livello), per ricaricare o potenziare un crypto o un artefatto, o per darti 1d10 punti di Intelletto.',
     '20|21|Resistenza agli effetti|Effect Resistance|1|Per un giorno, contro attacchi di livello pari o inferiore (non contundenti, da taglio o punta) hai un tiro di difesa aggiuntivo.',
-    '22|22|Potenziatore d’Impegno|Effort Enhancer|0|Un livello di Impegno gratuito su un compito non di combattimento, oltre il tuo massimo.',
-    '23|23|Potenziatore d’Impegno (combattimento)|Effort Enhancer (Combat)|1|Dopo qualche round di preparazione, per un’ora puoi avere un livello di Impegno gratuito su un compito, anche di combattimento.',
+    '22|22|Potenziatore di Tenacia|Effort Enhancer|0|Un livello di Tenacia gratuito su un compito non di combattimento, oltre il tuo massimo.',
+    '23|23|Potenziatore di Tenacia (combattimento)|Effort Enhancer (Combat)|1|Dopo qualche round di preparazione, per un’ora puoi avere un livello di Tenacia gratuito su un compito, anche di combattimento.',
     '24|24|Scudo duraturo|Enduring Shield|4|Vantaggio di situazione alle difese di Velocità per un giorno.',
-    '25|25|Deposito di equipaggiamento|Equipment Cache|1|Ne estrai un oggetto disponibile nella ricorsione, di livello non superiore al cypher e non un artefatto. Dura 24 ore.',
+    '25|25|Deposito di equipaggiamento|Equipment Cache|1|Ne estrai un oggetto disponibile nella ricorsione, di livello non superiore al crypto e non un artefatto. Dura 24 ore.',
     '26|26|Lampo accecante|Flashburst|2|Lanciato a portata breve, esplode a raggio immediato e acceca per un minuto.',
     '27|27|Aggancio del focus|Focus Hook|2|Usato traducendo (o nel recupero successivo), conservi il focus precedente anche se non trascinabile, finché resti lì.',
-    '28|28|Proiettore di armatura di forza|Force Armor Projector|3|Per un’ora +3 Armatura (+4 se il cypher è di livello 5 o più).',
+    '28|28|Proiettore di armatura di forza|Force Armor Projector|3|Per un’ora +3 Armatura (+4 se il crypto è di livello 5 o più).',
     '29|29|Proiettore di schermo di forza|Force Screen Projector|3|Crea per un’ora una parete di forza immobile fino a 6 × 6 m.',
     '30|30|Munizione a gas|Gas Ammunition|2|Proiettile (portata lunga) che esplode in una nube a raggio immediato per 1d6 round (tira il tipo di gas).',
     '31|31|Colla|Glue|4|Unisce per sempre due oggetti con un legame di forza pari al livello.',
@@ -34,7 +34,7 @@
     '33|33|Granata (creatura)|Grenade (Creature)|1|Apre un varco momentaneo: compare una creatura a caso di livello pari o inferiore, che attacca il bersaglio più vicino.',
     '34|34|Granata (inversione di gravità)|Grenade (Gravity Inversion)|1|La gravità si inverte per un’ora entro portata lunga dall’esplosione.',
     '35|35|Granata (ricorsione)|Grenade (Recursion)|4|Chi è a portata immediata viene risucchiato in una ricorsione a caso, la stessa per tutti.',
-    '36|36|Granata (collasso di ricorsione)|Grenade (Recursion Collapsing)|2|Fa collassare una dimensione tascabile o una giovane ricorsione di livello non oltre metà del cypher: danni pari al livello e tutto finisce nello Strange.',
+    '36|36|Granata (collasso di ricorsione)|Grenade (Recursion Collapsing)|2|Fa collassare una dimensione tascabile o una giovane ricorsione di livello non oltre metà del crypto: danni pari al livello e tutto finisce nello Strange.',
     '37|37|Lenti informative|Information Lenses|2|Per un giorno, un numero di volte pari al livello, scopri di una creatura entro portata lunga livello, ricorsione d’origine, specie, nome e altri dati.',
     '38|38|Intuizione|Insight|4|Fai una domanda al GM e ottieni una risposta generale; più il sapere è oscuro, più è difficile.',
     '39|39|Booster d’Intelletto|Intellect Booster|2|+1 Vantaggio d’Intelletto per un’ora.',
@@ -44,7 +44,7 @@
     '43|43|Signore magnetico|Magnetic Master|2|Per dieci round muovi a distanza (portata breve) un oggetto metallico che si tiene con una mano.',
     '44|44|Raggio manipolatore|Manipulation Beam|2|Un numero di volte al giorno pari al livello, manipoli un oggetto visibile entro portata lunga.',
     '45|45|Mappatore|Mapper|2|Per un’ora mostra in tempo reale la mappa in scala della ricorsione.',
-    '46|46|Raggio di trasferimento della materia|Matter Transference Ray|3|Un oggetto non vivente entro portata lunga, non più grande di te e di livello non superiore al cypher, finisce in una ricorsione a caso.',
+    '46|46|Raggio di trasferimento della materia|Matter Transference Ray|3|Un oggetto non vivente entro portata lunga, non più grande di te e di livello non superiore al crypto, finisce in una ricorsione a caso.',
     '47|48|Aiuto alla meditazione|Meditation Aid|2|Recuperi nella riserva di Intelletto punti pari al livello.',
     '49|49|Sciogli tutto|Melt All|3|Una melma dissolve circa 30 litri di materiale a round, per un numero di round pari al livello.',
     '50|50|Interruttore della memoria|Memory Switch|2|Le menti a raggio immediato di un punto entro portata lunga restano intontite un round e dimenticano l’ultima ora.',
@@ -52,11 +52,11 @@
     '52|52|Fusione mentale|Mind Meld|1|Per un’ora parli telepaticamente con chi vedi entro portata breve, oltre le barriere linguistiche.',
     '53|53|Muro di costrizione mentale|Mind-Restricting Wall|2|Parete di energia fino a 6 × 6 m per un’ora: le creature intelligenti che la attraversano svengono.',
     '54|54|Stabilizzatore mentale|Mind Stabilizer|0|+5 Armatura contro i danni all’Intelletto, alienazione compresa.',
-    '55|55|Monolama|Monoblade|2|Lama di 15 cm, leggera, di livello pari al cypher: taglia i materiali e ignora le armature di livello inferiore. Dura dieci minuti.',
+    '55|55|Monolama|Monoblade|2|Lama di 15 cm, leggera, di livello pari al crypto: taglia i materiali e ignora le armature di livello inferiore. Dura dieci minuti.',
     '56|56|Monocorno|Monohorn|3|Ti cresce un corno (arma media) con cui sei specializzato, per un numero di ore pari al livello.',
     '57|57|Modulo multifasico|Multiphasic Module|0|Per un giorno l’arma colpisce anche creature fuori fase o incorporee e infligge +1 danno.',
     '58|58|Campo nullo|Null Field|3|Tu e chi è a portata immediata avete +5 Armatura per un’ora contro un tipo di danno (tira quale).',
-    '59|59|Raggio annullante|Nullification Ray|3|Termina un effetto entro portata lunga prodotto da un artefatto, un cypher o un potere del tipo.',
+    '59|59|Raggio annullante|Nullification Ray|3|Termina un effetto entro portata lunga prodotto da un artefatto, un crypto o un potere del tipo.',
     '60|60|Nutrimento e idratazione|Nutrition and Hydration|1|Niente cibo né acqua per un numero di giorni pari al livello.',
     '61|61|Sfasatore|Phase Changer|1|Fuori fase per un minuto: attraversi i solidi, non puoi attaccare né essere attaccato fisicamente.',
     '62|62|Muro di fase|Phase Wall|2|Una parete entro portata lunga (fino a 6 × 6 m, spessa 2 m) si può attraversare per un’ora.',
@@ -72,7 +72,7 @@
     '72|72|Memorizzatore|Remembering|0|Registri per sempre in memoria ciò che vedi per trenta secondi.',
     '73|73|Modulo a ripetizione|Repeating Module|1|Per un minuto l’arma a distanza spara un colpo in più, sullo stesso bersaglio o su uno adiacente.',
     '74|74|Ricorsione rifugio|Sheltering Recursion|3|Crea una ricorsione tascabile permanente, con un varco inapposito e le stesse leggi di quella attuale.',
-    '75|75|Crea-schiavi|Slave Maker|2|Attacco in mischia contro una creatura di livello non superiore: obbedisce per un numero di ore pari al livello del cypher meno il suo (con 0 un minuto, se negativo un round).',
+    '75|75|Crea-schiavi|Slave Maker|2|Attacco in mischia contro una creatura di livello non superiore: obbedisce per un numero di ore pari al livello del crypto meno il suo (con 0 un minuto, se negativo un round).',
     '76|76|Induttore di sonno|Sleep Inducer|0|Al tocco addormenta per dieci minuti, o fino a un risveglio brusco.',
     '77|77|Modulo cecchino|Sniper Module|0|Per un’ora la portata dell’arma arriva a 3 km.',
     '78|78|Accelerazione|Speed Boost|2|+1 Vantaggio di Velocità per un’ora.',
@@ -116,7 +116,7 @@
   table('Ray Emitter', 100, '50=calore o luce concentrata; 60=radiazione distruggi-cellule; 80=forza; 87=onda magnetica; 93=disgregazione molecolare; 100=freddo concentrato');
   table('Strange Ammunition', 100, '10=attacco facilitato di un grado; 20=danni extra da elettricità pari al livello; 30=danni extra da freddo pari al livello; 40=danni extra da veleno pari al livello; 50=danni extra da acido pari al livello; 60=danni extra da fuoco pari al livello; 70=danni extra sonici pari al livello; 80=danni extra psichici pari al livello; 90=con 18–20 spinge indietro di 9 m; 95=con 18–20 il bersaglio perde il turno; 97=attacco facilitato di due gradi; 98=con 18–20 manda in una ricorsione a caso; 99=esplode: danni pari al livello a raggio immediato; 100=con 18–20 il bersaglio muore');
 
-  // Crea il cypher da mettere in scheda: tira il livello e l'eventuale sottotabella.
+  // Crea il crypto da mettere in scheda: tira il livello e l'eventuale sottotabella.
   TS.makeCypher = function (entry, rnd) {
     rnd = rnd || Math.random;
     const d = function (n) { return 1 + Math.floor(rnd() * n); };
@@ -127,7 +127,7 @@
     }
     return { name: entry.name, level: String(d(6) + entry.bonus), effect: effect };
   };
-  // Alla creazione il PG riceve cypher fino al suo limite, tutti diversi.
+  // Alla creazione il PG riceve crypto fino al suo limite, tutti diversi.
   TS.startingCyphers = function (c, rnd) {
     const max = TS.rules.stats(c).cyphers;
     for (let tries = 0; c.cyphers.length < max && tries < 200; tries++) {

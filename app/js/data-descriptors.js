@@ -16,7 +16,7 @@
     d('Occhio acuto', 'Sharp-Eyed', C + 48, { skills: ['Iniziativa', 'Percezione'], traits: ['Trova il difetto: il GM ti rivela le debolezze evidenti di un avversario.'] }),
     d('Scettico', 'Skeptical', C + 48, { pools: { I: 2 }, skills: ['Identificare', 'Smascherare trucchi, illusioni e bugie'] }),
     d('Furtivo', 'Stealthy', C + 49, { pools: { S: 2 }, skills: ['Furtività', 'Menzogne e raggiri', 'Poteri di illusione e inganno'], inab: ['Compiti di movimento'] }),
-    d('Strano', 'Strange', C + 49, { pools: { I: 2, S: 1 }, inab: ['Fascino, persuasione, etichetta e inganno'], traits: ['Percepisci, studiando un minuto, la presenza di creature, cypher e fenomeni estranei.'] }),
+    d('Strano', 'Strange', C + 49, { pools: { I: 2, S: 1 }, inab: ['Fascino, persuasione, etichetta e inganno'], traits: ['Percepisci, studiando un minuto, la presenza di creature, crypto e fenomeni estranei.'] }),
     d('Forte', 'Strong', C + 50, { pools: { M: 4 }, skills: ['Spaccare oggetti', 'Saltare'], traits: ['Un\'arma da mischia media o pesante in più.'] }),
     d('Coriaceo', 'Tough', C + 50, { armor: 1, skills: ['Difesa di Vigore'], traits: ['+1 ai punti recuperati a ogni tiro di recupero.', 'Un\'arma leggera in più a ogni nuova ricorsione.'], recovery: 1 }),
 
@@ -27,7 +27,7 @@
     d('Introverso', 'Introverted', O + 19, { pools: { I: 4 }, skills: ['Difesa di Intelletto', 'Rompicapi, memoria e sapere quando sei solo'], inab: ['Interazioni sociali dopo un\'ora in grandi gruppi'] }),
     d('Gioviale', 'Jovial', O + 20, { pools: { I: 2 }, skills: ['Interazioni sociali piacevoli', 'Enigmi e indovinelli'] }),
     d('Gentile', 'Kind', O + 20, { pools: { I: 2 }, skills: ['Interazioni sociali piacevoli', 'Capire lo stato d\'animo altrui'], inab: ['Riconoscere le menzogne'], traits: ['Karma: pagando 1 PE uno sconosciuto ti dà una mano.'] }),
-    d('Saputello', 'Know-It-All', O + 21, { pools: { I: 2 }, skills: ['Memoria e curiosità'], inab: ['Ricerca e apprendimento'], traits: ['Prima io: nelle difese con Impegno puoi usare punti di un alleato adiacente consenziente.'] }),
+    d('Saputello', 'Know-It-All', O + 21, { pools: { I: 2 }, skills: ['Memoria e curiosità'], inab: ['Ricerca e apprendimento'], traits: ['Prima io: nelle difese con Tenacia puoi usare punti di un alleato adiacente consenziente.'] }),
     d('Materialista', 'Materialistic', O + 21, { pools: { I: 2 }, skills: ['Contrattare', 'Contabilità e dettagli numerici'], inab: ['Interazioni sociali piacevoli'], traits: ['Tornando in una ricorsione hai il 10% di denaro in più.'] }),
     d('Meticoloso', 'Meticulous', O + 22, { pools: { I: 2 }, skills: ['Notare piccoli dettagli', 'Manipolazione fine e macchinari', 'Difesa di Intelletto'], inab: ['Interazioni sociali positive'] }),
     d('Paranoico', 'Paranoid', O + 22, { pools: { S: 2 }, skills: ['Individuare pericoli', 'Difesa di Intelletto contro effetti mentali'], traits: ['Sono loro!: sotto stress il GM può guidare la tua azione senza assegnare PE (rifiutabile con 1 PE).'] }),

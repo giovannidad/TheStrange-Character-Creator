@@ -102,7 +102,7 @@
 
       const lx = M + 168, vx = lx + 112;
       [['Nome', 'nome', c.name], ['Nome in codice', 'codice', null], ['Referente (giocatore)', 'giocatore', c.player], ['Profilo', 'profilo', type.name + ' ' + desc.name],
-        ['Specialità', 'focus', focus ? focus.name : ''], ['Livello / PE', 'livello', R.tier(c) + '  (PE ' + c.xp + ')'], ['Ricorsione', 'ricorsione', form.recursion], ['Primo contatto', 'origine', c.origin]
+        ['Specialità', 'focus', focus ? focus.name : ''], ['Rango / PE', 'rango', R.tier(c) + '  (PE ' + c.xp + ')'], ['Ricorsione', 'ricorsione', form.recursion], ['Primo contatto', 'origine', c.origin]
       ].forEach(function (r, i) {
         const ry = 112 + i * 29;
         text(lx, ry + 16, r[0].toUpperCase(), 6.5, { bold: true, color: MUT });
@@ -126,7 +126,7 @@
         centered(x + bwid / 2, y + 56, 'Vantaggio ' + s.edge[k], 7);
       });
       y += 74;
-      [['Impegno', 'impegno', s.effort], ['Armatura', 'armatura', s.armor], ['Recupero 1d6+', 'recupero', s.recovery], ['Limite cypher', 'limite', s.cyphers]].forEach(function (f, i) {
+      [['Tenacia', 'tenacia', s.effort], ['Armatura', 'armatura', s.armor], ['Recupero 1d6+', 'recupero', s.recovery], ['Limite crypto', 'limite', s.cyphers]].forEach(function (f, i) {
         const x = M + i * (IN / 4);
         text(x, y + 10, f[0], 8);
         field(p + f[1], x + 80, y, 30, 14, f[2], { bold: true, align: 1 });
@@ -195,7 +195,7 @@
 
     y += 16;
     room(90);
-    heading('6. Reperti sequestrabili (cypher)', M, y, IN);
+    heading('6. Reperti sequestrabili (crypto)', M, y, IN);
     y += 18;
     const cols = [[M, 126], [M + 126, 32], [M + 158, IN - 158]];
     cols.forEach(function (col, i) { doc.rect(col[0], y, col[1], 14, CARD, LINE); text(col[0] + 4, y + 10, ['Reperto', 'Liv.', 'Effetto'][i], 8, { bold: true }); });
@@ -227,7 +227,7 @@
       const bits = [f.look, f.connection].filter(Boolean).join(' ');
       return bits ? f.recursion + ': ' + bits : '';
     }).concat([c.notes, c.artifacts ? 'Artefatti: ' + c.artifacts : '', desc.traits.join(' '),
-      c.bought.map(function (b, i) { return 'Livello ' + (Math.floor(i / 4) + 1) + ': ' + b.note; }).join('; ')]).filter(Boolean).join('\n');
+      c.bought.map(function (b, i) { return 'Rango ' + (Math.floor(i / 4) + 1) + ': ' + b.note; }).join('; ')]).filter(Boolean).join('\n');
     room(150);
     heading("8. Note dell'agente", M, y, IN);
     y += 18;

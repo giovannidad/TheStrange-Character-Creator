@@ -13,9 +13,9 @@ App web installabile (PWA), in italiano, per creare e usare le schede dei person
 ## Funzioni
 
 - Creazione manuale guidata o generatore casuale, con i vincoli di creazione
-- Carte per poteri e abilità, con costi, Vantaggio e Impegno
+- Carte per poteri e abilità, con costi, Vantaggio e Tenacia
 - Più ricorsioni per personaggio, ciascuna con focus ed equipaggiamento propri
-- Riserve, danni, recuperi, armi, armature, cypher e avanzamenti
+- Riserve, danni, recuperi, armi, armature, crypto e avanzamenti
 - Esportazione in PDF compilabile, salvataggio e apertura in JSON
 - Funziona su computer e telefono, anche offline dopo il primo caricamento
 

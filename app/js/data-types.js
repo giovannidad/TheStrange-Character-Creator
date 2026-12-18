@@ -1,4 +1,4 @@
-// Tipi: abilità automatiche ("auto") e abilità a scelta ("pick"), per livello.
+// Tipi: abilità automatiche ("auto") e abilità a scelta ("pick"), per rango.
 (function () {
   const reach = 'Oltre il limite|Reach Beyond|3I|P|Usi una volta l\'addestramento dato dal focus di un\'altra ricorsione (se l\'hai già usato là).';
   const trans = 'Traslazione|Translation||A|Partecipi al viaggio tra ricorsioni: puoi avviarlo, accelerarlo o facilitarlo. ';
@@ -12,7 +12,7 @@
   const trueSenses = 'Sensi veri|True Senses||P|Vedi al buio fino a 15 m e riconosci ologrammi, travestimenti, illusioni e altri inganni sensoriali.';
   const mindRead = 'Lettura del pensiero|Mind Reading|4I|A|Leggi i pensieri superficiali di una creatura visibile a corta distanza, fino a un minuto.';
   const energyProt = 'Protezione dall\'energia|Energy Protection|';
-  const energyText = '|A|Contro un tipo di energia che conosci: +10 Armatura per 10 minuti, oppure +1 per un giorno. L\'Impegno può estenderla ad altri bersagli toccati.';
+  const energyText = '|A|Contro un tipo di energia che conosci: +10 Armatura per 10 minuti, oppure +1 per un giorno. La Tenacia può estenderla ad altri bersagli toccati.';
 
   const T = [
     {
@@ -27,9 +27,9 @@
           trans + 'Il Vector dà il meglio nel facilitarla.'],
         2: ['Abilità fisica|Physical Skill||P|Addestrato in un\'altra abilità fisica.',
           'Abilità di difesa|Skill With Defense||P|Addestrato in un tipo di difesa (Vigore, Velocità o Intelletto). Ripetibile.', reach],
-        3: ['Uso esperto dei cypher|Expert Cypher Use||P|Puoi portare tre cypher.', skillAtk],
+        3: ['Uso esperto dei crypto|Expert Cypher Use||P|Puoi portare tre crypto.', skillAtk],
         4: ['Abilità fisica|Physical Skill||P|Specializzato in un\'abilità fisica in cui eri addestrato.'],
-        5: ['Uso adepto dei cypher|Adept Cypher Use||P|Puoi portare quattro cypher.',
+        5: ['Uso adepto dei crypto|Adept Cypher Use||P|Puoi portare quattro crypto.',
           'Abilità fisica|Physical Skill||P|Specializzato in un\'altra abilità fisica.'],
         6: ['Abilità fisica|Physical Skill||P|Specializzato in un\'altra abilità fisica.']
       },
@@ -70,7 +70,7 @@
           'Colpo poderoso|Mighty Blow|2M|A|Con un solo colpo attacchi due nemici.'],
         3: ['Dalle ombre|From the Shadows||P|+3 danni contro chi non sapeva della tua presenza.',
           'Reazione|Reaction||P|Se un nemico che hai attaccato in mischia si allontana, ottieni un attacco d\'opportunità.',
-          'Cogliere l\'attimo|Seize the Moment|4+S|P|Dopo una difesa di Velocità riuscita ottieni subito un\'azione (poi salti il round dopo, salvo Impegno).'],
+          'Cogliere l\'attimo|Seize the Moment|4+S|P|Dopo una difesa di Velocità riuscita ottieni subito un\'azione (poi salti il round dopo, salvo Tenacia).'],
         4: ['Slancio|Momentum||P|Dopo un\'azione di movimento il prossimo attacco in mischia fa +2 danni.',
           'Gambetto d\'apertura|Opening Gambit|4M|A|Annulla le difese energetiche del bersaglio; se non ne ha, riduce la sua Armatura di 2 o facilita gli attacchi contro di lui.',
           'Duro come il ferro|Tough As Nails||P|Da Menomato o Debilitato i tiri di Vigore sono facilitati di un grado.'],
@@ -89,33 +89,33 @@
       cyphers: [3, 3, 4, 4, 5, 5], powers: 'Revisioni', power: 'Revisione',
       auto: {
         1: ['Erudito|Knowledgeable||P|Addestrato in un campo del sapere o tecnico a scelta.',
-          'Addestramento sullo Strange|Strange Training||P|Addestrato a comprendere lo Strange e a identificare i cypher.',
+          'Addestramento sullo Strange|Strange Training||P|Addestrato a comprendere lo Strange e a identificare i crypto.',
           'Pratico di armi leggere|Practiced With Light Weapons||P|Armi medie ostacolate di un grado, pesanti di due.',
           trans + 'Il Paradox dà il meglio nell\'avviarla.'],
         2: [reach],
-        3: ['Uso adepto dei cypher|Adept Cypher Use||P|Puoi portare quattro cypher.'],
+        3: ['Uso adepto dei crypto|Adept Cypher Use||P|Puoi portare quattro crypto.'],
         4: [],
-        5: ['Uso magistrale dei cypher|Master Cypher Use||P|Puoi portare cinque cypher.'],
+        5: ['Uso magistrale dei crypto|Master Cypher Use||P|Puoi portare cinque crypto.'],
         6: []
       },
       pick: {
         1: ['Mente chiusa|Closed Mind||P|Addestrato nelle difese di Intelletto; +2 Armatura contro i danni all\'Intelletto.',
           'Eccezione|Exception|1I|A|4 danni a una creatura a lunga distanza. I non nativi della ricorsione perdono anche il turno successivo.',
-          'Levitare creatura|Levitate Creature|2+I|A|Fai fluttuare creatura o oggetto (non più grande di te, livello fino al tuo +2) a lunga distanza. 1 I e tiro diff. 2 per mantenerlo.',
+          'Levitare creatura|Levitate Creature|2+I|A|Fai fluttuare creatura o oggetto (non più grande di te, livello fino al tuo rango +2) a lunga distanza. 1 I e tiro diff. 2 per mantenerlo.',
           'Premonizione|Premonition|2I|A|Scopri un fatto casuale su persona o luogo, oppure il livello di una creatura.',
           'Frantumare|Shatter|2I|A|Fai esplodere un piccolo oggetto omogeneo: 1 danno in area immediata.'],
-        2: ['Scudo di forza|Force Shield|2+I|A|+1 Armatura per 10 minuti; ogni livello di Impegno aggiunge 1.',
+        2: ['Scudo di forza|Force Shield|2+I|A|+1 Armatura per 10 minuti; ogni livello di Tenacia aggiunge 1.',
           'Chiave del varco|Gate Key|4I|A|Toccando, blocchi o sblocchi porte, contenitori e varchi tra ricorsioni.', mindRead,
           'Arco di plasma|Plasma Arc|2I|A|Un arco colpisce due bersagli vicini tra loro: 4 danni a ciascuno colpito.',
           'Rivedere la carne|Revise Flesh|3I|A|Al tocco: risali di un gradino la traccia dei danni, o +2 a un tiro di recupero.'],
         3: [energyProt + '3+I' + energyText,
           'Occhio per lo Strange|Eye for the Strange||P|Vedi un bagliore su ciò che non è nativo della ricorsione e sui nativi con la scintilla.',
           'Forza a distanza|Force at Distance|4+I|A|Presa telecinetica a corta distanza; muovi il bersaglio. 2 I per round per mantenerla.',
-          'Precisione psichica|Psychic Precision||P|Addestrato in revisioni, poteri e cypher mentali.',
+          'Precisione psichica|Psychic Precision||P|Addestrato in revisioni, poteri e crypto mentali.',
           'Osservare la ricorsione|Recursion Viewing|5I|A|Crei un sensore invisibile in un luogo già visitato; ci vedi, senti e annusi per circa un\'ora.'],
         4: ['Uscita del varco|Gate Exit|9I|A|Crei un capo di un varco di traslazione; due capi in ricorsioni diverse si collegano. Un\'ora per avviare.',
           'Invisibilità|Invisibility|4I|A|Invisibile per 10 minuti (specializzato in furtività e difesa di Velocità) finché non ti riveli.',
-          'Controllo mentale|Mind Control|6+I|A|Controlli per 10 minuti una creatura toccata di livello 2 o meno (l\'Impegno alza il livello).',
+          'Controllo mentale|Mind Control|6+I|A|Controlli per 10 minuti una creatura toccata di livello 2 o meno (la Tenacia alza il livello).',
           'Elaborazione rapida|Rapid Processing|6I|A|Tu o un toccato: per un minuto compiti di Velocità facilitati e un\'azione extra.',
           'Distorcere il mondo|Warp World|5I|A|Confusione attorno a un bersaglio per un minuto: attacchi contro di lui facilitati, i suoi ostacolati.'],
         5: ['Attingere dalla finzione|Draw From Fiction|7I|A|Evochi per un minuto una creatura di livello 5 già incontrata, che ti obbedisce.',
@@ -127,11 +127,11 @@
           'Unificazione delle forze|Force Unification|13I|A|Riscrivi per breve tempo e localmente una regola della ricorsione.',
           'Indicizzare la ricorsione|Index Recursion|7I|A|Individui il varco sconosciuto più vicino e impari abbastanza della ricorsione da raggiungerla.',
           'Maestro di traslazione|Master Translation|5+I|A|Avviando una traslazione puoi anche accelerarla e/o facilitarla.',
-          'Usurpare un cypher|Usurp Cypher||A|Distruggi un tuo cypher non istantaneo e ne ottieni il potere in permanenza (una sola volta).']
+          'Usurpare un crypto|Usurp Cypher||A|Distruggi un tuo crypto non istantaneo e ne ottieni il potere in permanenza (una sola volta).']
       },
       extra: {
         1: ['Impulso anomalo|Anomalous Pulse|1I|A|1 danno che ignora l\'Armatura a lunga distanza; il bersaglio è ostacolato al turno successivo.',
-          'Disperdere energia strana|Disperse Strange Energy|2I|A|Termina un effetto continuo di un cypher a corta distanza.',
+          'Disperdere energia strana|Disperse Strange Energy|2I|A|Termina un effetto continuo di un crypto a corta distanza.',
           'Forza avviluppante|Entangling Force|1+I|A|Lacci di forza (livello 2) immobilizzano un bersaglio per un minuto.'],
         2: ['Esplosione concussiva|Concussive Blast|2I|A|5 danni a corta distanza e bersaglio spinto indietro.',
           'Legame mentale|Mental Link|1+I|A|Con un tocco apri uno scambio di pensieri che dura un\'ora, a qualsiasi distanza nella ricorsione.',
@@ -142,7 +142,7 @@
         4: ['Nube di materia|Matter Cloud|5I|A|Nube di detriti per 10 minuti: risorsa alle difese di Velocità; puoi usarla per 2 danni in area.'],
         5: ['Armatura dell\'atrocità|Armor of Atrocity|6+I|A|Brina infernale per un minuto: +5 Armatura; puoi scaricarne parte per 5 danni a chi ti colpisce.',
           'Dividere la mente|Divide Your Mind|7I|A|Per un minuto due azioni per turno (una sola può essere un attacco).',
-          'Polvere alla polvere|Dust to Dust|7I|A|Disintegri al tocco un oggetto non vivente più piccolo di te, di livello non superiore al tuo.'],
+          'Polvere alla polvere|Dust to Dust|7I|A|Disintegri al tocco un oggetto non vivente più piccolo di te, di livello non superiore al tuo rango.'],
         6: ['Fermare il tempo|Freeze Time|9I|A|Il tempo si ferma per un minuto nell\'area immediata, tranne per te.',
           'Passeggiata tra ricorsioni|Recursion Walk|9I|A|Trasli in una ricorsione sconosciuta di cui descrivi le caratteristiche.',
           'Setacciare i mondi|Sift the Worlds|5+I|A|Attiri da una ricorsione un oggetto ordinario secondo la tua descrizione.',
@@ -159,9 +159,9 @@
           'Manipolatore|Manipulator||P|Addestrato in ingannare, persuadere o intimidire (uno a scelta).',
           trans + 'Lo Spinner dà il meglio nell\'accelerarla.'],
         2: [skillFree, reach],
-        3: ['Uso esperto dei cypher|Expert Cypher Use||P|Puoi portare tre cypher.', skillFree],
+        3: ['Uso esperto dei crypto|Expert Cypher Use||P|Puoi portare tre crypto.', skillFree],
         4: [skillFree],
-        5: ['Uso adepto dei cypher|Adept Cypher Use||P|Puoi portare quattro cypher.', skillFree],
+        5: ['Uso adepto dei crypto|Adept Cypher Use||P|Puoi portare quattro crypto.', skillFree],
         6: [skillFree]
       },
       pick: {
@@ -183,12 +183,12 @@
         4: ['Anticipare l\'attacco|Anticipate Attack|4I|A|Difese di Velocità facilitate di un grado per un minuto.', feint,
           'Prontezza di spirito|Quick Wits||P|Puoi pagare con la Velocità ciò che costerebbe Intelletto.',
           'Leggere i segni|Read the Signs|4I|A|Fino a quattro domande sul passato di un\'area (un tiro ciascuna).',
-          'Suggestione|Suggestion|4I|A|Una creatura vicina di livello 2 o meno segue il tuo suggerimento (l\'Impegno alza il livello).'],
+          'Suggestione|Suggestion|4I|A|Una creatura vicina di livello 2 o meno segue il tuo suggerimento (la Tenacia alza il livello).'],
         5: [arcSpray, energyProt + '4+I' + energyText,
           'Arrangiare|Jury-Rig|5I|A|Costruisci un oggetto con materiali improbabili, monouso (fino a livello 5).', skillAtk],
         6: ['Gestione della battaglia|Battle Management|4I|A|Finché dai ordini, attacchi e difese degli alleati vicini sono facilitati di un grado.',
           skillAtk2, trueSenses,
-          'Parola di comando|Word of Command|6I|A|Sacrifichi un cypher di livello 6+: un bersaglio a lunga distanza obbedisce per ore.']
+          'Parola di comando|Word of Command|6I|A|Sacrifichi un crypto di livello 6+: un bersaglio a lunga distanza obbedisce per ore.']
       },
       extra: {
         1: ['Aggressività|Aggression|2I|A|Risvegli l\'istinto: risorsa agli attacchi di Vigore per un minuto.',
@@ -206,7 +206,7 @@
         5: ['Fonte d\'ispirazione|Font of Inspiration||P|Gli alleati vicini possono spendere 2 I per facilitare di un grado un\'azione.',
           'Aura ripugnante|Foul Aura|5+I|A|Un oggetto emana per un giorno un\'aura di paura verso un tipo di creature.',
           'Stimolare|Stimulate|6I|A|La prossima azione di chi tocchi è facilitata di tre gradi.'],
-        6: ['Frantumare la mente|Shatter Mind|7+I|A|Riduci in stato vegetativo un bersaglio di livello 1 (l\'Impegno alza il livello).',
+        6: ['Frantumare la mente|Shatter Mind|7+I|A|Riduci in stato vegetativo un bersaglio di livello 1 (la Tenacia alza il livello).',
           'Fortuna dello Spinner|Spinner\'s Luck||P|Se fallisci, trasformi il dado in un 20 naturale; una volta tra due recuperi da 10 ore.']
       }
     }

@@ -9,12 +9,12 @@ TS.focus('Risveglia i Sogni', 'Awakens Dreams', 'Ardeyn', 'Opzioni p. 32', false
   ['Camera dei sogni|Chamber of Dreams|8+I|A|Una stanza onirica con porte verso luoghi conosciuti.']
 ]);
 TS.focus('Lancia Incantesimi', 'Casts Spells', 'Ardeyn', 'Opzioni p. 36', false, 'Vesti esoteriche, penna e inchiostro, grimorio, bastone, appunti, 100 corone', [
-  ['Dardo arcano (incantesimo)|Arcane Flare Spell|1I|A|4 danni a lunga distanza, o +1 danno a un altro attacco. Un incantesimo pronto per livello.', 'Scudo magico (incantesimo)|Magic Shield Spell|1I|A|+1 Armatura per un\'ora.'],
+  ['Dardo arcano (incantesimo)|Arcane Flare Spell|1I|A|4 danni a lunga distanza, o +1 danno a un altro attacco. Un incantesimo pronto per rango.', 'Scudo magico (incantesimo)|Magic Shield Spell|1I|A|+1 Armatura per un\'ora.'],
   ['Raggio di confusione (incantesimo)|Ray of Confusion Spell|2I|A|1 danno che ignora l\'Armatura e bersaglio ostacolato fino al round dopo.', 'Serratura (incantesimo)|Lock Spell|2+I|A|Chiude magicamente porte e contenitori per un\'ora.'],
-  ['Fioritura di fuoco (incantesimo)|Fire Bloom Spell|4+I|A|3 danni in un\'area di 3 m di raggio; 1 anche se manchi.', 'Evoca lupo d\'ombra (incantesimo)|Summon Umber Wolf Spell|4+I|A|Lupo d\'ombra per un minuto; obbedisce se applichi Impegno.'],
+  ['Fioritura di fuoco (incantesimo)|Fire Bloom Spell|4+I|A|3 danni in un\'area di 3 m di raggio; 1 anche se manchi.', 'Evoca lupo d\'ombra (incantesimo)|Summon Umber Wolf Spell|4+I|A|Lupo d\'ombra per un minuto; obbedisce se applichi Tenacia.'],
   ['Interrogare l\'anima (incantesimo)|Soul Interrogation Spell|5I|A|Scopri livello e debolezze; azioni contro di lui facilitate per mesi.', 'Protezione elementale (incantesimo)|Elemental Protection Spell|4+I|A|+5 Armatura contro un elemento per te e gli alleati vicini.'],
   ['Fauci del drago (incantesimo)|Dragon\'s Maw Spell|6I|A|Testa di drago spettrale di livello 4, morso da 6 danni, fino a un\'ora.', 'Muro di granito (incantesimo)|Granite Wall Spell|7+I|A|Muro di livello 6 che dura circa 10 ore.'],
-  ['Evoca demone di Lotan (incantesimo)|Summon Demon of Lotan Spell|7+I|A|Un demone per un minuto; obbedisce se applichi Impegno.', 'Parola di morte (incantesimo)|Word of Death Spell|7+I|A|Uccide un bersaglio di livello 1 (l\'Impegno alza il livello).']
+  ['Evoca demone di Lotan (incantesimo)|Summon Demon of Lotan Spell|7+I|A|Un demone per un minuto; obbedisce se applichi Tenacia.', 'Parola di morte (incantesimo)|Word of Death Spell|7+I|A|Uccide un bersaglio di livello 1 (la Tenacia alza il livello).']
 ]);
 TS.focus('Incanala Benedizioni Divine', 'Channels Divine Blessings', 'Ardeyn', 'Opzioni p. 40', false, 'Abiti, armatura leggera, un\'arma, zaino, simbolo di ferro, 100 corone', [
   ['Sapere divino|Divine Knowledge||P|Addestrato su divinità e Incarnazioni.', 'Benedizione delle Incarnazioni|Blessing of the Sacred Incarnations||A|Scegli due: Commercio (scoprire inganni), Morte (2+ I scaccia demoni), Desiderio (3 I cura 1d6), Legge (3 I blocca un attacco), Sapere (3 I facilita), Silenzio (3 I bolla protettiva), Guerra (1 I +2 danni).'],
@@ -30,7 +30,7 @@ TS.focus('Va in Berserk', 'Goes Berserk', 'Ardeyn', 'Opzioni p. 49', false, 'Abi
   ['Scrollarsi di dosso|Shake It Off||P|Nessuna penalità quando il berserk finisce.'],
   ['Furia controllata|Controlled Berserking||P|Entrare e uscire dal berserk è un compito di difficoltà 1.'],
   ['Furia potenziata|Enhanced Berserking||P|In berserk: +11 Vigore, +4 Velocità, +1 ai vantaggi, +2 Armatura.'],
-  ['Incarnazione dell\'ira|Incarnation of Rage|4+I|P|In berserk mantieni la lucidità per due round (o più con Impegno).']
+  ['Incarnazione dell\'ira|Incarnation of Rage|4+I|P|In berserk mantieni la lucidità per due round (o più con Tenacia).']
 ]);
 TS.focus('Tiene un Alleato Magico', 'Keeps a Magic Ally', 'Ardeyn', 'Opzioni p. 59', false, 'Lampada o altro oggetto, abiti vistosi, armatura leggera, un\'arma, zaino, 100 corone', [
   ['Creatura magica legata|Bound Magic Creature||A|Manifesti per un\'ora un alleato di livello 3 legato a un oggetto.'],
@@ -49,7 +49,7 @@ TS.focus('Dà i Nomi', 'Names', 'Ardeyn', 'Opzioni p. 66', false, 'Abiti da stud
   ['Cambiare nome|Change Name|7+I|A|Trasformi chi hai privato del nome (livello 2 o meno) in un animale.']
 ]);
 TS.focus('Colpisce i Malvagi', 'Smites the Wicked', 'Ardeyn', 'Opzioni p. 82', false, 'Armatura a piastre, scudo, un\'arma da mischia, talismano, 50 corone', [
-  ['Percepire i malvagi|Sense the Wicked|2I|A|Avverti la creatura irrimediabilmente malvagia più vicina.', 'Sacrificio del giusto|Sacrifice of the Righteous||P|Impegno sul danno anche con Velocità o Intelletto.'],
+  ['Percepire i malvagi|Sense the Wicked|2I|A|Avverti la creatura irrimediabilmente malvagia più vicina.', 'Sacrificio del giusto|Sacrifice of the Righteous||P|Tenacia sul danno anche con Velocità o Intelletto.'],
   ['Guerriero sacro|Sacred Warrior||P|+2 danni contro demoni, spiriti e draghi malvagi, Estranei.', 'Mani del guaritore|Hands of the Healer||P|Addestrato a guarire; +2 punti curati.'],
   ['Guerriero addestrato|Trained Warrior||P|Addestrato con un tipo di arma.'],
   ['Invocare le Incarnazioni|Call Upon the Sacred Incarnations||A|Scegli un dono: Commercio, Morte, Desiderio, Legge, Sapere, Silenzio o Guerra.'],
@@ -61,7 +61,7 @@ TS.focus('Solca i Cieli', 'Soars Across the Sky', 'Ardeyn', 'Opzioni p. 83', fal
   ['Volo|Flight|4+S|A|Voli per un\'ora a circa 48 km/h.', 'Pugno volante|Flying Punch||P|+1 danno in mischia mentre voli.'],
   ['Volo protetto|Protected Flight|3S|P|10 minuti: difesa di Velocità facilitata e +1 Armatura.'],
   ['Cielo che cade|Falling Sky|5+S|A|Ti schianti sul nemico: 4 danni, 2 in area.'],
-  ['Tocco alato|Winged Touch||P|L\'Impegno porta in volo altre creature.', 'Volatore veterano|Veteran Flyer||P|+3 Velocità.|S:3'],
+  ['Tocco alato|Winged Touch||P|La Tenacia porta in volo altre creature.', 'Volatore veterano|Veteran Flyer||P|+3 Velocità.|S:3'],
   ['Velocità supersonica|Supersonic Velocity||P|Velocità di volo oltre 300 km/h, fino a rompere il muro del suono.']
 ]);
 TS.focus('Parla per la Terra', 'Speaks for the Land', 'Ardeyn', 'Opzioni p. 85', false, 'Abiti da selva, un\'arma, carne secca, talismano di quercia, 30 corone', [
@@ -181,7 +181,7 @@ TS.focus('Ruba', 'Steals', 'Terra', 'Opzioni p. 87', true, 'Abiti, passamontagna
 
 /* ---------- RUK ---------- */
 TS.focus('Aspira al Postumano', 'Aspires to Be Posthuman', 'Ruk', 'Opzioni p. 30', false, 'Abiti adatti, frammento di corona postumana, un\'arma, 30 bit', [
-  ['Muovere con la mente|Move Things With Your Mind|2I|A|Forza telecinetica (riserva 10, Impegno 2) per un\'ora.'],
+  ['Muovere con la mente|Move Things With Your Mind|2I|A|Forza telecinetica (riserva 10, Tenacia 2) per un\'ora.'],
   ['Mente migliorata|Improved Mind||P|+4 Intelletto.|I:4'],
   ['Lettura del pensiero|Mind Reading|2I|A|Leggi i pensieri superficiali per un minuto.'],
   ['Dardo psichico|Psychic Bolt|3+I|A|3 danni che ignorano l\'Armatura.'],
@@ -202,7 +202,7 @@ TS.focus('Controlla le Nanomacchine', 'Controls Nanomachines', 'Ruk', 'Opzioni p
   ['Stasi nano|Nano-Assisted Stasis|3I|A|Blocchi e rendi invulnerabile una creatura infetta per un minuto.'],
   ['Nanoscultura|Nanosculpt|5I|A|Rimodelli un oggetto infetto (o 5 danni a una creatura).'],
   ['Riassorbire energia|Resorb Energy|7I|A|Prosciughi un dispositivo e recuperi 1d10 Intelletto.'],
-  ['Fondere un cypher|Meld Cypher||A|Assorbi in permanenza il potere di un cypher.']
+  ['Fondere un crypto|Meld Cypher||A|Assorbi in permanenza il potere di un crypto.']
 ]);
 TS.focus('Combatte gli Alieni', 'Fights Aliens', 'Ruk', 'Opzioni p. 46', false, 'Abiti, album di schizzi alieni, due armi, 100 bit', [
   ['Riconoscere l\'alieno|Spot the Alien|1+I|A|Scopri se qualcuno è un doppione o un impostore.', 'Lottatore anti-alieni|Alien Fighter||P|+2 danni contro alieni.'],
@@ -216,7 +216,7 @@ TS.focus('Spara col Blaster', 'Fires a Blaster', 'Ruk', 'Opzioni p. 47', false, 
   ['Pratico di blaster|Practiced With Blasters||P|Nessuna penalità (o +1 danno se eri già pratico).'],
   ['Tiro in corsa|Shot on the Run|1S|A|Ti muovi e spari senza penalità.', 'Manutenzione blaster|Blaster Maintenance||P|Addestrato a riparare e ricaricare.'],
   ['Tiratore addestrato|Trained Blaster User||P|Addestrato coi blaster (o +1 vantaggio Velocità).'],
-  ['Trucco del blaster|Blaster Trick||P|L\'Impegno sul danno dà +4.'],
+  ['Trucco del blaster|Blaster Trick||P|La Tenacia sul danno dà +4.'],
   ['Tiratore specializzato|Specialized Blaster User||P|Specializzato coi blaster (o +1 vantaggio Velocità).'],
   ['Granata blaster|Blaster Grenade|2+I|A|Il blaster esplode: 8 danni in area.', 'Colpo speciale|Special Shot||P|-1 danno per un effetto mirato.']
 ]);
@@ -233,8 +233,8 @@ TS.focus('È un Cyborg', 'Is a Cyborg', 'Ruk', 'Opzioni p. 56', false, 'Abiti, u
   ['Arma a energia nell\'avambraccio|Forearm Energy Weapon||A|Arma media a corta distanza, circa un minuto a carica.'],
   ['Riflessi elettrici|Electric Reactions||P|+5 Velocità.|S:5'],
   ['Overclock|Overclock|5S|P|Un\'azione extra.'],
-  ['Ricarica|Recharge||A|Prosciughi un cypher o artefatto e recuperi punti pari al livello.'],
-  ['Uberclock|Uberclock||P|L\'Impegno aumenta le azioni extra di Overclock.']
+  ['Ricarica|Recharge||A|Prosciughi un crypto o artefatto e recuperi punti pari al livello.'],
+  ['Uberclock|Uberclock||P|La Tenacia aumenta le azioni extra di Overclock.']
 ]);
 TS.focus('Pilota Astronavi', 'Pilots Starcraft', 'Ruk', 'Opzioni p. 70', false, 'Abiti, un\'arma, conto scoperto (-300 bit), piccola astronave (col GM)', [
   ['Pilota|Pilot||P|Addestrato nel pilotare.', 'Sapere flessibile|Flex Lore||P|Dopo un riposo scegli un campo in cui sei addestrato.'],
@@ -287,7 +287,7 @@ TS.focus('Indossa una Corazza di Ferro', 'Wears an Iron Suit', 'Ruk', 'Opzioni p
 
 /* ---------- SPECIALE ---------- */
 TS.focus('Manipola l\'Energia Strana', 'Manipulates Strange Energy', 'Speciale', 'Opzioni p. 62', true, 'Abiti, armatura leggera o media, un\'arma, fiala di polvere brachistocrona, 200 €', [
-  ['Adepto dei cypher|Cypher Adept||P|Porti un cypher in più.|cyp:1', 'Sapere dello Strange|Strange Knowledge||P|Addestrato sulla rete oscura; protezione dall\'alienazione.'],
+  ['Adepto dei crypto|Cypher Adept||P|Porti un crypto in più.|cyp:1', 'Sapere dello Strange|Strange Knowledge||P|Addestrato sulla rete oscura; protezione dall\'alienazione.'],
   ['Infondere un artefatto|Imbue Artifact|2+I|A|Permetti a un artefatto di traslare.', 'Navigazione nella Chaosfera|Chaosphere Navigation Training||P|Addestrato a navigare la Chaosfera.'],
   ['Fortezza mentale|Intellect Fortress||P|+3 Armatura contro danni mentali; difese facilitate.', 'Surf frattale|Fractal Surfing Training||P|Addestrato nel surf frattale.'],
   ['Precipitare il fundamento|Precipitate Fundament|5+I|A|Crei oggetti solidi nello Strange.'],

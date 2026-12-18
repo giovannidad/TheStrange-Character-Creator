@@ -219,7 +219,7 @@
       let y = M + 22;
       labeled('Nome', p + 'nome', M, y, 230, c.name, { size: 12 });
       labeled('Giocatore', p + 'giocatore', M + 238, y, 150, c.player);
-      labeled('Livello', p + 'livello', M + 396, y, 55, R.tier(c), { align: 1, size: 12 });
+      labeled('Rango', p + 'rango', M + 396, y, 55, R.tier(c), { align: 1, size: 12 });
       labeled('PE', p + 'pe', M + 459, y, inner - 459, c.xp, { align: 1, size: 12 });
       y += 31;
       labeled('Descrittore', p + 'descrittore', M, y, 150, desc.name, { bold: true });
@@ -237,7 +237,7 @@
         labeled('Vantaggio', p + k + '_vantaggio', x + (cw + 4) * 2, y + 17, cw, st.edge[k], { align: 1, size: 14, h: 24 });
       });
       y += 56;
-      const small = [['Impegno', 'impegno', st.effort], ['Armatura', 'armatura', st.armor], ['Limite cypher', 'limite_cypher', st.cyphers], ['Recupero 1d6+', 'recupero', st.recovery], ['Denaro', 'denaro', form.money]];
+      const small = [['Tenacia', 'tenacia', st.effort], ['Armatura', 'armatura', st.armor], ['Limite crypto', 'limite_cypher', st.cyphers], ['Recupero 1d6+', 'recupero', st.recovery], ['Denaro', 'denaro', form.money]];
       if (st.luck) small.push(['Fortuna', 'fortuna', Math.max(0, st.luck - c.spent.L) + '/' + st.luck]);
       const sw = (inner - (small.length - 1) * 8) / small.length;
       small.forEach(function (f, i) { labeled(f[0], p + f[1], M + i * (sw + 8), y, sw, f[2], { align: 1 }); });
@@ -280,7 +280,7 @@
       doc.field(p + 'armature', M + half + 10, ay + 9, half, Math.max(30, 17 + shownRows * 15 - (ay - y) - 10), form.armor.map(function (a) { return a.name + ' +' + a.armor; }).join(', '), { multi: true, size: 8 });
       y += 17 + shownRows * 15 + 8;
 
-      title('Cypher', M, y, inner);
+      title('Crypto', M, y, inner);
       const nCyph = Math.max(st.cyphers, c.cyphers.length, 3);
       let ry = y + 17;
       for (let i = 0; i < Math.min(nCyph, 6); i++) {
@@ -312,7 +312,7 @@
     });
     blocks.push(['Artefatti', 'artefatti', c.artifacts, 70]);
     blocks.push(['Tratti del descrittore', 'tratti', desc.traits.join('\n'), 60]);
-    blocks.push(['Avanzamenti', 'avanzamenti', c.bought.map(function (b, i) { return 'Livello ' + (Math.floor(i / 4) + 1) + ': ' + b.note; }).join('\n'), 120]);
+    blocks.push(['Avanzamenti', 'avanzamenti', c.bought.map(function (b, i) { return 'Rango ' + (Math.floor(i / 4) + 1) + ': ' + b.note; }).join('\n'), 120]);
     if (allSkills.length > 14) blocks.push(['Altre abilità', 'altre_abilita', allSkills.slice(14).map(function (k) { return k.sign.replace('−', '-') + ' ' + k.name; }).join('\n'), 90]);
     const photo = !!jpeg(c.portrait);
     blocks.forEach(function (b) {
@@ -357,7 +357,7 @@
       names.forEach(function (n) { ty += 12; doc.text(x + 8, ty, n, 10, { bold: true }); });
       const cost = R.costLabel(a.cost);
       ty += 10;
-      doc.text(x + 8, ty, [a.where + (a.tier ? ', livello ' + a.tier : ''), a.kind === 'A' ? 'Azione' : 'Passiva', cost].filter(Boolean).join('  |  '), 7, { color: ACC });
+      doc.text(x + 8, ty, [a.where + (a.tier ? ', rango ' + a.tier : ''), a.kind === 'A' ? 'Azione' : 'Passiva', cost].filter(Boolean).join('  |  '), 7, { color: ACC });
       ty += 9;
       if (a.en) doc.text(x + 8, ty, a.en + (a.page ? ' - ' + a.page : ''), 6.5, { color: '0.45 0.42 0.55' });
       body.forEach(function (line) { ty += 10.5; doc.text(x + 8, ty, line, 8.5); });

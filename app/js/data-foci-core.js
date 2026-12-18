@@ -16,7 +16,7 @@ TS.focus('Dimora nella Pietra', 'Abides in Stone', 'Ardeyn', 'p. 53', false, 'Bo
   ['Potenziamento estremo|Ultra Enhancement||P|+1 Armatura e +5 a ogni riserva.|arm:1,M:5,S:5,I:5']
 ]);
 TS.focus('Porta la Faretra', 'Carries a Quiver', 'Ardeyn', 'p. 57', false, 'Abiti di Ardeyn, armatura leggera, buon arco, 24 frecce, un\'altra arma, zaino da esploratore, attrezzi da frecciaio, 400 corone', [
-  ['Arciere|Archer||P|Puoi usare Velocità o Intelletto per l\'Impegno sul danno con l\'arco.', 'Frecciaio|Fletcher||P|Addestrato a fabbricare frecce.'],
+  ['Arciere|Archer||P|Puoi usare Velocità o Intelletto per la Tenacia sul danno con l\'arco.', 'Frecciaio|Fletcher||P|Addestrato a fabbricare frecce.'],
   ['Fuoco di copertura|Covering Fire|2S|P|Con una freccia extra gli attacchi del bersaglio sono ostacolati.'],
   ['Arciere addestrato|Trained Archer||P|Addestrato con l\'arco.', 'Mastro frecciaio|Master Fletcher||P|Specializzato nel fabbricare frecce.'],
   ['Tiro rapido|Quick Shot||P|Con 17+ naturale puoi tirare un\'altra freccia invece degli effetti.', 'Mastro arcaio|Master Bowyer||P|Specializzato nel costruire archi.'],
@@ -38,7 +38,7 @@ TS.focus('Abbraccia la Stirpe Qephilim', 'Embraces Qephilim Ancestry', 'Ardeyn',
   ['Sentinella|Sentinel|3I|A|Runa su un protetto: chi lo attacca deve scegliere un altro bersaglio (se riesci nel tiro).', 'Arbitro|Arbiter|3I|A|Runa su un bersaglio: attacchi contro di lui facilitati per un minuto.'],
   ['Gloria del divino|Glory of the Divine|3+I|A|3 danni all\'Intelletto a 3 bersagli (+1 ogni 2 I); con 1 I extra li accechi.'],
   ['Apporto|Apportation|4I|A|Richiami a te un oggetto di Ardeyn, anche casuale.'],
-  ['Volo|Flight|4+I|A|Voli per un\'ora; l\'Impegno porta altre creature.']
+  ['Volo|Flight|4+I|A|Voli per un\'ora; la Tenacia porta altre creature.']
 ]);
 TS.focus('Vive nelle Terre Selvagge', 'Lives in the Wilderness', 'Ardeyn', 'p. 66', false, 'Abiti di Ardeyn, armatura leggera o media, due armi (o arma e scudo), zaino da esploratore, 300 corone', [
   ['Vita selvaggia|Wilderness Life||P|Addestrato in arrampicata e nuoto.', 'Sapere selvaggio|Wilderness Lore||P|Addestrato a orientarti e a riconoscere piante e animali.'],
@@ -95,8 +95,8 @@ TS.focus('Conduce Scienza Bizzarra', 'Conducts Weird Science', 'Terra', 'p. 59',
   ['Modificare dispositivo|Modify Device|4I|A|Potenzi un apparecchio: compiti facilitati finché non si rompe (esaurimento 1-5 su d20).'],
   ['Vivere meglio con la chimica|Better Living Through Chemistry|4I|A|Iniezione: +2 a un vantaggio per un minuto, poi un\'ora di costi aumentati di 1.'],
   ['Formazione approfondita|Extensive Training||P|Specializzato in un campo del sapere.', 'Un pizzico matto|Just a Bit Mad||P|Addestrato nelle difese di Intelletto.'],
-  ['Scoperta di scienza bizzarra|Weird Science Breakthrough|5I|A|Crei un cypher casuale fino a livello 2 (diff. 4, costa 1d6×100 €).'],
-  ['Impresa scientifica incredibile|Incredible Feat of Science|12I|A|Un\'impresa al limite dell\'impossibile (rianimare, trasmutare, curare...). Un giorno e 1d6×10.000 €.', 'Scoperta migliorata|Improved Weird Science Breakthrough||P|I cypher creati arrivano al livello 6.']
+  ['Scoperta di scienza bizzarra|Weird Science Breakthrough|5I|A|Crei un crypto casuale fino a livello 2 (diff. 4, costa 1d6×100 €).'],
+  ['Impresa scientifica incredibile|Incredible Feat of Science|12I|A|Un\'impresa al limite dell\'impossibile (rianimare, trasmutare, curare...). Un giorno e 1d6×10.000 €.', 'Scoperta migliorata|Improved Weird Science Breakthrough||P|I crypto creati arrivano al livello 6.']
 ]);
 TS.focus('Intrattiene', 'Entertains', 'Terra', 'p. 63', true, 'Abiti, smartphone, un oggetto d\'intrattenimento, 300 €', [
   ['Leggerezza|Levity||P|Addestrato nelle interazioni sociali non coercitive; gli amici hanno +1 ai recuperi.'],
@@ -108,7 +108,7 @@ TS.focus('Intrattiene', 'Entertains', 'Terra', 'p. 63', true, 'Abiti, smartphone
 ]);
 TS.focus('Porta Armi con Licenza', 'Is Licensed to Carry', 'Terra', 'p. 66', false, 'Abiti, armatura leggera o media, due armi (una da fuoco con tre caricatori), cellulare, 800 €', [
   ['Pistolero|Gunner||P|+1 danno con le armi da fuoco.', 'Pratico di armi da fuoco|Practiced With Guns||P|Nessuna penalità con le armi da fuoco.'],
-  ['Colpo preciso|Careful Shot||P|Impegno sul danno con Velocità o Intelletto; mirando un turno ogni livello dà +5.'],
+  ['Colpo preciso|Careful Shot||P|Tenacia sul danno con Velocità o Intelletto; mirando un turno ogni livello dà +5.'],
   ['Pistolero addestrato|Trained Gunner||P|A scelta: addestrato con le armi da fuoco, oppure Raffica (2 S).'],
   ['Colpo istantaneo|Snapshot||P|Due attacchi in un\'azione; il secondo ostacolato di due gradi.'],
   ['Pistolero leggendario|Legendary Gunner||P|A scelta: addestrato/specializzato, oppure Raffica ad arco (3 S).'],
@@ -139,7 +139,7 @@ TS.focus('Opera sotto Copertura', 'Operates Undercover', 'Terra', 'p. 72', true,
   ['Affidarsi alla sorte|Trust to Luck|3I|P|Tiri 1d6: pari = facilitato di due gradi; 1 = ostacolato di uno.', 'Assassino|Assassin|5M|A|Uccidi sul colpo un nemico di livello 3 o meno.']
 ]);
 TS.focus('Risolve Misteri', 'Solves Mysteries', 'Terra', 'p. 80', true, 'Abiti, armatura leggera o media, due armi, portatile, torcia, coltello multiuso, cellulare, 300 €', [
-  ['Investigatore|Investigator||P|Per l\'Impegno nei compiti di Intelletto puoi spendere da qualsiasi riserva.', 'Segugio|Sleuth||P|Addestrato in percezione.'],
+  ['Investigatore|Investigator||P|Per la Tenacia nei compiti di Intelletto puoi spendere da qualsiasi riserva.', 'Segugio|Sleuth||P|Addestrato in percezione.'],
   ['Fuori pericolo|Out of Harm\'s Way||P|Addestrato nella difesa di Velocità.'],
   ['Hai studiato|You Studied||P|Addestrato in due saperi o specializzato in uno.'],
   ['Trarre conclusioni|Draw Conclusion|3I|A|Dopo qualche minuto d\'indagine apprendi un fatto pertinente (diff. 3, crescente).'],
@@ -198,7 +198,7 @@ TS.focus('Elabora Informazioni', 'Processes Information', 'Ruk', 'p. 76', false,
 ]);
 TS.focus('Rigenera i Tessuti', 'Regenerates Tissue', 'Ruk', 'p. 76', false, 'Abiti di Ruk, armatura leggera, un\'arma, ombelicale, 70 bit', [
   ['Rigenerazione|Regeneration|1I|A|Recuperi 1d6+1 Velocità o Vigore (diff. 2, crescente fino al riposo di 10 ore).'],
-  ['Immunità alle tossine|Immune to Toxins||P|Immune a malattie e veleni fino al tuo livello; gli altri facilitati di due gradi.'],
+  ['Immunità alle tossine|Immune to Toxins||P|Immune a malattie e veleni fino al tuo rango; gli altri facilitati di due gradi.'],
   ['Indurre rigenerazione|Induce Regeneration|2I+3M|A|Trapianti carne: un alleato recupera 1d6 (diff. 3).'],
   ['Generare un carapace|Generate Carapace|4M|A|+2 Armatura per circa 10 minuti.'],
   ['Rigenerazione superiore|Greater Regeneration|6I|A|Vigore e Velocità al massimo (diff. 2, crescente).'],
@@ -219,6 +219,6 @@ TS.focus('Trasla', 'Translates', 'Speciale', 'p. 82', true, 'Abiti adatti alla r
   ['Oltre il limite migliorato|Improved Reach Beyond|1I|P|Ottieni Oltre il limite e lo attivi con 1 solo punto.'],
   ['Esperto di traslazione|Translation Savant||P|Puoi imitare il vantaggio di traslazione di qualsiasi tipo.'],
   ['Inseguire tra le finzioni|Follow Through Fiction||P|Specializzato nel seguire tracce tra ricorsioni.'],
-  ['Maestro della forma|Master of Form|5I|A|Per un\'ora usi un\'abilità (livelli 1-4) di un focus che hai avuto.'],
+  ['Maestro della forma|Master of Form|5I|A|Per un\'ora usi un\'abilità (ranghi 1-4) di un focus che hai avuto.'],
   ['Il viaggiatore|The Traveler||P|Per un giorno dopo l\'arrivo: +1 ai vantaggi e recuperi raddoppiati.']
 ]);

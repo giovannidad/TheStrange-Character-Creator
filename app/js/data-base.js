@@ -1,7 +1,7 @@
 // Dati di base. Le descrizioni sono sintesi originali: per il testo completo fa fede il manuale.
 // Formato abilità: "Nome|Nome inglese|costo|A (azione) / P (passiva) / AP|sintesi|bonus"
 //   costo: 1I, 2+I, 6I+2M  (M = Vigore, S = Velocità, I = Intelletto)
-//   bonus: M:5,S:2,I:4 (riserve)  eM:1 (vantaggio)  arm:1 (armatura)  cyp:1 (cypher)
+//   bonus: M:5,S:2,I:4 (riserve)  eM:1 (vantaggio)  arm:1 (armatura)  cyp:1 (crypto)
 globalThis.TS = globalThis.TS || { types: [], descriptors: [], foci: [] };
 
 TS.parse = function (line, page) {
