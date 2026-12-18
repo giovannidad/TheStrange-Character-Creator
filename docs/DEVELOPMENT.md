@@ -16,7 +16,7 @@ Plain HTML, CSS and JavaScript: no libraries, no build step.
 | `app/js/data-*.js` | types, descriptors, foci, equipment |
 | `app/sw.js`, `app/manifest.webmanifest` | offline support and installation |
 | `tests/check.mjs` | checks on data, rules, generator and PDF |
-| `tests/icons.py` | redraws the icons |
+| `tests/icons.py` | redraws the icons and the animated splash logo in `app/index.html` |
 
 ## Ability format
 

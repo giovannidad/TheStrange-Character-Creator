@@ -40,6 +40,14 @@
   };
   const area = function (label, path, value) { return '<label>' + label + '<textarea data-bind="' + path + '">' + esc(value) + '</textarea></label>'; };
 
+  const nationSelect = function (id) {
+    return '<select id="' + id + '" aria-label="Nazionalità del nome">' + opt('', 'Nazionalità a caso', ui.nation || '') +
+      Object.keys(TS.names).map(function (k) { return opt(k, TS.names[k].label, ui.nation); }).join('') + '</select>';
+  };
+  const nameTools = function () {
+    return '<div class="row namegen">' + nationSelect('namenat') + '<button data-act="gen-name">🎲 Genera solo il nome</button></div>';
+  };
+
   function focusOptions(c) {
     const form = R.form(c);
     const groups = ['Terra', 'Ardeyn', 'Ruk', 'Speciale'];
@@ -127,7 +135,7 @@
     $('#tabs').innerHTML = '';
     let html = '';
     if (step === 0) {
-      html = '<div class="panel"><div class="fields">' + field('Nome del personaggio', 'name', c.name) + field('Giocatore', 'player', c.player) + '</div></div>' +
+      html = '<div class="panel"><div class="fields">' + field('Nome del personaggio', 'name', c.name) + field('Giocatore', 'player', c.player) + '</div>' + nameTools() + '</div>' +
         '<h2>Tipo</h2><div class="cards">' + TS.types.map(function (t) {
           return '<button class="card tipo' + (t.id === c.typeId ? ' sel' : '') + '" data-act="pick-type" data-id="' + t.id + '"><h3>' + t.name + '</h3><div class="en">' + t.en + ' · p. ' + t.page + '</div><p>' + t.blurb + '</p>' +
             '<div class="tags">' + STATS.map(function (k) { return '<span class="tag">' + TS.stats[k] + ' ' + t.pools[k] + '</span>'; }).join('') + '</div></button>';
@@ -309,7 +317,7 @@
     return '<div class="grid"><div class="panel"><h2>Identità</h2><div class="fields">' + field('Nome', 'name', c.name) + field('Giocatore', 'player', c.player) +
       '<label>Tipo<select data-act-change="type">' + TS.types.map(function (t) { return opt(t.id, t.name, c.typeId); }).join('') + '</select></label>' +
       '<label>Descrittore<select data-bind="descriptorId" data-rerender>' + TS.descriptors.map(function (d) { return opt(d.id, d.name, c.descriptorId); }).join('') + '</select></label>' +
-      '<label>Come hai scoperto lo Strange<select data-bind="origin">' + opt('', '—', c.origin) + TS.origins.map(function (o) { return opt(o, o, c.origin); }).join('') + '</select></label></div>' +
+      '<label>Come hai scoperto lo Strange<select data-bind="origin">' + opt('', '—', c.origin) + TS.origins.map(function (o) { return opt(o, o, c.origin); }).join('') + '</select></label></div>' + nameTools() +
       '<div class="row" style="margin-top:10px">' + (c.portrait ? '<img class="portrait" src="' + esc(c.portrait) + '" alt="Ritratto">' : '') +
       '<label class="grow">Ritratto<input type="file" accept="image/*" id="portrait"></label></div></div>' +
       '<div class="panel"><h2>Storia</h2>' + area('Background', 'background', c.background) + area('Aspetto in ' + form.recursion, 'form.look', form.look) + area('Legame con un altro PG', 'form.connection', form.connection) + area('Note di gioco', 'notes', c.notes) + '</div>' + '</div>';
@@ -405,9 +413,10 @@
     const powers = R.abilities(c).filter(function (a) { return a.picked || (a.source === 'focus'); }).map(function (a) { return a.name; });
     dlg.innerHTML = '<h3>Personaggio casuale</h3><div class="fields" style="margin-top:8px">' +
       '<label>Ricorsione<select id="rrec">' + opt('', 'A caso', opts.recursion) + TS.recursions.slice(0, 3).map(function (r) { return opt(r, r, opts.recursion); }).join('') + '</select></label>' +
-      '<label>Nazionalità del nome<select id="rnat">' + opt('', 'A caso', opts.nation) + Object.keys(TS.names).map(function (k) { return opt(k, TS.names[k].label, opts.nation); }).join('') + '</select></label>' +
       '<label>Tipo<select id="rtype">' + opt('', 'A caso', opts.typeId) + TS.types.map(function (t) { return opt(t.id, t.name, opts.typeId); }).join('') + '</select></label></div>' +
-      '<p><b>' + esc(c.name) + '</b><br>' + sentence(c) + '</p>' +
+      '<label style="margin-top:10px">Nome<input id="rname" value="' + esc(c.name) + '"></label>' +
+      '<div class="row namegen">' + nationSelect('rnat') + '<button data-act="rename-random">🎲 Solo il nome</button></div>' +
+      '<p>' + sentence(c) + '</p>' +
       '<p class="mut">' + STATS.map(function (k) { return TS.stats[k] + ' ' + s.pool[k]; }).join(' · ') + '<br>Abilità: ' +
       R.skills(c).filter(function (k) { return k.sign; }).map(function (k) { return k.sign + ' ' + esc(k.name); }).join(', ') + '<br>Poteri: ' + esc(powers.join(', ')) + '</p>' +
       '<div class="row"><button class="grow" data-act="close">Annulla</button><button class="grow" data-act="reroll">🎲 Rigenera</button><button class="primary grow" data-act="keep-random">Tieni</button></div>';
@@ -463,6 +472,23 @@
     home: function () { ui.wizard = null; ui.choosing = false; go('home'); },
     'new': function () { ui.wizard = { c: R.newCharacter(), step: 0 }; go('wizard'); },
     random: function () { randomDialog({ recursion: 'Terra', typeId: '', nation: ui.nation || '' }); },
+    'gen-name': function () {
+      const c = target();
+      ui.nation = $('#namenat').value;
+      c.name = TS.randomName(ui.nation);
+      if (ui.screen === 'sheet') save();
+      render();
+    },
+    'rename-random': function () { ui.nation = $('#rnat').value; $('#rname').value = ui.random.name = TS.randomName(ui.nation); },
+    rename: function () {
+      const dlg = $('#dlg');
+      dlg.innerHTML = '<h3>Cambia nome</h3><label style="margin-top:8px">Nome<input id="newname" value="' + esc(cur().name) + '"></label>' +
+        '<div class="row namegen">' + nationSelect('dnat') + '<button data-act="suggest-name">🎲 Genera un nome</button></div>' +
+        '<div class="row" style="margin-top:14px"><button class="grow" data-act="close">Annulla</button><button class="primary grow" data-act="save-name">Salva</button></div>';
+      if (!dlg.open) dlg.showModal();
+    },
+    'suggest-name': function () { ui.nation = $('#dnat').value; $('#newname').value = TS.randomName(ui.nation); },
+    'save-name': function () { cur().name = $('#newname').value.trim(); $('#dlg').close(); save(); render(); },
     reroll: function () { ui.nation = $('#rnat').value; randomDialog({ recursion: $('#rrec').value, typeId: $('#rtype').value, nation: ui.nation }); },
     'keep-random': function () {
       const c = ui.random; ui.random = null; $('#dlg').close();
@@ -474,6 +500,7 @@
     menu: function () {
       const dlg = $('#dlg');
       dlg.innerHTML = '<h3>Azioni</h3><div class="menu"><button class="primary" data-act="pdf">Esporta PDF compilabile</button>' +
+        '<button data-act="rename">Cambia nome</button>' +
         '<button data-act="export">Salva JSON</button><button data-act="dup">Duplica personaggio</button>' +
         '<button class="danger" data-act="delete">Elimina personaggio</button><button class="ghost" data-act="close">Chiudi</button></div>' +
         '<p class="mut">Il PDF ha i valori di gioco in campi modificabili con un lettore PDF. Il JSON si riapre con "Apri JSON" dall\'elenco personaggi.</p>';
@@ -605,6 +632,7 @@
   // Digitando si salva senza ridisegnare, per non perdere il cursore.
   document.addEventListener('input', function (e) {
     const el = e.target, path = el.dataset && el.dataset.bind;
+    if (el.id === 'rname') { ui.random.name = el.value; return; }
     if (el.dataset && el.dataset.choice) {
       target().choices[el.dataset.choice] = el.value;
       if (ui.screen === 'sheet') save();
@@ -620,8 +648,15 @@
 
   document.addEventListener('change', function (e) {
     const el = e.target, c = ui.screen === 'home' ? null : target();
-    if (el.id === 'rnat' || el.id === 'rrec' || el.id === 'rtype') {
+    if (el.id === 'rrec' || el.id === 'rtype') {
+      // Il nome scelto resta: cambia solo il resto del personaggio.
+      const name = $('#rname').value;
       ACT.reroll();
+      $('#rname').value = ui.random.name = name;
+    } else if (el.id === 'rnat') {
+      ACT['rename-random']();
+    } else if (el.id === 'namenat' || el.id === 'dnat') {
+      ui.nation = el.value;
     } else if (el.id === 'file' && el.files[0]) {
       el.files[0].text().then(importJSON).catch(function () { toast('File non valido: serve un JSON salvato da questa app.'); });
     } else if (el.dataset.gmdrag !== undefined) {
@@ -675,6 +710,25 @@
   // Chiede al browser di non cancellare i personaggi quando lo spazio scarseggia.
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
 
+  // Splash: resta finché si cercano (ed eventualmente si installano) gli aggiornamenti.
+  const splash = $('#splash'), started = Date.now();
+  let splashTimer, splashDone = false;
+  $('#splash-version').textContent = 'Versione ' + self.APP_VERSION;
+  const splashSay = function (msg) { $('#splash-status').textContent = msg; };
+  const closeSplash = function (msg) {
+    if (splashDone) return;
+    splashDone = true;
+    clearTimeout(splashTimer);
+    splashSay(msg);
+    // Resta visibile almeno il tempo di leggere nome e versione.
+    setTimeout(function () {
+      splash.classList.add('off');
+      setTimeout(function () { splash.remove(); }, 500);
+    }, Math.max(350, 1500 - (Date.now() - started)));
+  };
+  // Con rete lenta non si blocca l'app: lo splash si chiude e il controllo continua.
+  const splashLimit = function (ms) { clearTimeout(splashTimer); splashTimer = setTimeout(function () { closeSplash('Avvio…'); }, ms); };
+
   // Aggiornamenti: si cercano all'avvio e quando si torna sull'app.
   if ('serviceWorker' in navigator) {
     const hadWorker = !!navigator.serviceWorker.controller;
@@ -684,12 +738,25 @@
       // Creazione o finestra aperta: non si interrompe, decide l'utente.
       if (ui.wizard || $('#dlg').open) { $('#update').hidden = false; toast('Aggiornamento pronto.'); return; }
       reloading = true;
+      if (!splashDone) { clearTimeout(splashTimer); splashSay('Aggiornamento installato, riavvio…'); }
       location.reload();
     });
+    splashSay('Cerco aggiornamenti…');
+    splashLimit(6000);
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
-      const check = function () { reg.update().catch(function () {}); };
-      check();
-      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') check(); });
-    }).catch(function () {});
-  }
+      document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') reg.update().catch(function () {}); });
+      // Alla prima installazione non c'è niente da aggiornare: non si aspetta.
+      if (!hadWorker) return closeSplash('Pronto.');
+      return reg.update().then(function () {
+        const next = reg.installing || reg.waiting;
+        if (!next) { if (!reloading) closeSplash('L\'app è aggiornata.'); return; }
+        splashSay('Scarico l\'aggiornamento…');
+        splashLimit(20000);
+        next.addEventListener('statechange', function () {
+          if (next.state === 'installed' || next.state === 'activating') splashSay('Installo l\'aggiornamento…');
+          if (next.state === 'redundant') closeSplash('Aggiornamento non riuscito, riproverò.');
+        });
+      });
+    }).catch(function () { closeSplash('Sei offline: uso la versione installata.'); });
+  } else closeSplash('Pronto.');
 })();

@@ -16,7 +16,7 @@ HTML, CSS e JavaScript senza librerie e senza compilazione.
 | `app/js/data-*.js` | tipi, descrittori, focus, equipaggiamento |
 | `app/sw.js`, `app/manifest.webmanifest` | funzionamento offline e installazione |
 | `tests/check.mjs` | controlli su dati, regole, generatore e PDF |
-| `tests/icons.py` | ridisegna le icone |
+| `tests/icons.py` | ridisegna le icone e il logo animato dello splash in `app/index.html` |
 
 ## Formato delle abilità
 

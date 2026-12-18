@@ -12,13 +12,15 @@ Open https://giovannidad.github.io/TheStrange-Character-Creator/
 - **Android (Chrome):** menu > Install app
 - **Desktop (Chrome, Edge):** install icon in the address bar
 
-The app updates itself at startup when online. Version and author are shown at the bottom right.
+A startup screen shows logo, name and version while the app, when online, looks for updates and installs them. Version and author are shown at the bottom right.
 
 ## Create a character
 
 *Crea manualmente* walks through five steps: identity and type, pools (6 points), descriptor, focus, powers and required choices.
 
 *Genera a caso* builds a complete character: pick recursion, type and name nationality (Italian, English/American, French, German, Spanish, Japanese) or leave them random, reroll as you like, then press *Tieni* (keep).
+
+**Name only:** type it or generate it (*Genera solo il nome*) during creation, in the *Storia* tab or in the random character window; an existing sheet also has *Azioni → Cambia nome* (change name).
 
 Constraints applied:
 

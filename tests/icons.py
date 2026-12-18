@@ -151,3 +151,60 @@ def render(n):
 out = pathlib.Path(__file__).resolve().parent.parent / 'app' / 'icons'
 for name, size in (('icon-192.png', 192), ('icon-512.png', 512), ('apple-touch-icon.png', 180)):
     render(size).save(out / name)
+
+
+# ---------- logo animato dello splash screen (SVG incorporato in app/index.html) ----------
+def splash_svg():
+    hx = lambda c: '#%02x%02x%02x' % tuple(int(v) for v in c)
+    out = ['<svg class="logo" viewBox="-100 -100 200 200" aria-hidden="true">', '<defs>',
+           '<linearGradient id="gs" x1="0" y1="-55" x2="0" y2="55" gradientUnits="userSpaceOnUse">'
+           '<stop offset="0" stop-color="#b074ff"/><stop offset=".5" stop-color="#f5f2ff"/><stop offset="1" stop-color="#34d6c6"/></linearGradient>']
+    for i, (_, at, color, other) in enumerate(WORLDS):
+        x0, x1 = (78, -78) if at == 0 else (-78, 78)
+        out.append('<linearGradient id="go%d" x1="%d" y1="0" x2="%d" y2="0" gradientUnits="userSpaceOnUse">'
+                   '<stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>' % (i, x0, x1, hx(color), hx(other)))
+    out.append('</defs>')
+
+    def half(i, front):
+        d = 'M78 0A78 27 0 0 1 -78 0' if front else 'M-78 0A78 27 0 0 1 78 0'
+        fade = '' if front else ' opacity=".6"'
+        return ('<g transform="rotate(%d)" fill="none" stroke="url(#go%d)" stroke-linecap="round"%s>'
+                '<path d="%s" stroke-width="6" opacity=".22"/><path d="%s" stroke-width="1.8"/></g>') % (WORLDS[i][0], i, fade, d, d)
+
+    def ball(i, front):
+        # La pallina percorre tutta l'orbita; la copia davanti e quella dietro si danno il cambio.
+        rotation, at, color, _ = WORLDS[i]
+        dur = 2.4 + i * .5
+        begin = '%.2fs' % (-dur * at / 360)
+        return ('<g transform="rotate(%d)"><g class="ball">'
+                '<circle r="11" fill="%s" opacity=".28"/><circle r="6.6" fill="%s"/><circle cx="-1.8" cy="-2.1" r="1.9" fill="#fff"/>'
+                '<animateMotion dur="%.1fs" begin="%s" repeatCount="indefinite" path="M78 0A78 27 0 1 1 -78 0A78 27 0 1 1 78 0"/>'
+                '<animate attributeName="opacity" values="%s" keyTimes="0;.5" calcMode="discrete" dur="%.1fs" begin="%s" repeatCount="indefinite"/>'
+                '</g></g>') % (rotation, hx(color), hx(mix(color, [255, 255, 255], .3)), dur, begin,
+                               '1;0' if front else '0;1', dur, begin)
+
+    for i in range(3):
+        out += [half(i, False), ball(i, False)]
+    out.append('<g fill="url(#gs)">')
+    for pts, width, _, _ in letter():
+        left, right = [], []
+        for k, (x, y) in enumerate(pts):
+            (ax, ay), (bx, by) = pts[max(0, k - 1)], pts[min(len(pts) - 1, k + 1)]
+            length = math.hypot(bx - ax, by - ay) or 1
+            nx, ny, w = -(by - ay) / length, (bx - ax) / length, width(k / (len(pts) - 1))
+            left.append(((x + nx * w) * SIZE * 100, (y + ny * w) * SIZE * 100))
+            right.append(((x - nx * w) * SIZE * 100, (y - ny * w) * SIZE * 100))
+        step = lambda side: side[::4] + [side[-1]]
+        out.append('<path d="M%sZ"/>' % 'L'.join('%.1f %.1f' % p for p in step(left) + step(right)[::-1]))
+        for k in (0, len(pts) - 1):
+            x, y = pts[k]
+            out.append('<circle cx="%.1f" cy="%.1f" r="%.1f"/>' % (x * SIZE * 100, y * SIZE * 100, width(k / (len(pts) - 1)) * SIZE * 100))
+    out.append('</g>')
+    for i in range(3):
+        out += [half(i, True), ball(i, True)]
+    return ''.join(out) + '</svg>'
+
+
+page = out.parent / 'index.html'
+head, rest = page.read_text().split('<!--logo-->')
+page.write_text(head + '<!--logo-->' + splash_svg() + '<!--/logo-->' + rest.split('<!--/logo-->')[1])

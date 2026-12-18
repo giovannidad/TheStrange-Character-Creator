@@ -44,12 +44,17 @@
     form.money = amount ? String(amount) : '';
   }
 
+  TS.randomName = function (nation, rnd) {
+    rnd = rnd || Math.random;
+    const names = TS.names[nation] || TS.names[pick(Object.keys(TS.names), rnd)];
+    return pick(names.first, rnd) + ' ' + pick(names.last, rnd);
+  };
+
   // opts: { recursion, typeId, nation } (vuoti = a caso)
   TS.randomCharacter = function (opts, rnd) {
     opts = opts || {}; rnd = rnd || Math.random;
     const c = R.newCharacter(), form = c.forms[0];
-    const names = TS.names[opts.nation] || TS.names[pick(Object.keys(TS.names), rnd)];
-    c.name = pick(names.first, rnd) + ' ' + pick(names.last, rnd);
+    c.name = TS.randomName(opts.nation, rnd);
     c.typeId = opts.typeId || pick(TS.types, rnd).id;
     c.descriptorId = pick(TS.descriptors, rnd).id;
     form.recursion = opts.recursion || pick(TS.recursions.slice(0, 3), rnd);

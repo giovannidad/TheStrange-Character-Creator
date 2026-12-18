@@ -27,7 +27,7 @@ TS.focus('Incanala il Fuoco del Peccato', 'Channels Sinfire', 'Ardeyn', 'p. 57',
   ['Tocco di fuocopeccato|Sinfire Touch|1I|A|Al tocco: 3 danni da calore o 1 all\'Intelletto (ignora Armatura). Su un\'arma: +1 danno per 10 minuti.'],
   ['Scorgere i peccati|Discern the Sins|2I|A|Percepisci se un bersaglio ha peccato; poi puoi colpirlo col fuoco a lunga distanza.'],
   ['Esplosione di fuocopeccato|Sinfire Blast|3+I|A|Fino a 3 bersagli: 5 danni da fuoco o 3 all\'Intelletto. +1 bersaglio ogni 2 I.'],
-  ['Resistere alla tentazione|Resist Temptation||P|Difese contro le costrizioni facilitate di due passi.'],
+  ['Resistere alla tentazione|Resist Temptation||P|Difese contro le costrizioni facilitate di due gradi.'],
   ['Punizione certa|Certain Punishment||P|Una volta al minuto ritiri un attacco col fuocopeccato e tieni il migliore.'],
   ['Nessun perdono|No Forgiveness||P|+2 danni da calore o +1 all\'Intelletto con il fuocopeccato.']
 ]);
@@ -85,7 +85,7 @@ TS.focus('Brandisce Due Armi', 'Wields Two Weapons at Once', 'Ardeyn', 'p. 84', 
   ['Doppio colpo|Double Strike|3M|A|Un solo tiro: danni di entrambe le armi +2, l\'Armatura conta una volta.'],
   ['Doppia arma media|Dual Medium Wield||P|Come sopra con armi medie (o una leggera e una media).'],
   ['Doppia difesa|Dual Defense||P|Con due armi sei addestrato nella difesa di Velocità.'],
-  ['Doppia distrazione|Dual Distraction|4S|P|Difesa e prossimo attacco facilitati di un passo.'],
+  ['Doppia distrazione|Dual Distraction|4S|P|Difesa e prossimo attacco facilitati di un grado.'],
   ['Derviscio|Whirling Dervish||P|Fino a sei attacchi su nemici diversi in un\'azione.']
 ]);
 
@@ -103,14 +103,14 @@ TS.focus('Intrattiene', 'Entertains', 'Terra', 'p. 63', true, 'Abiti, smartphone
   ['Ispirazione|Inspiration||P|Dopo un giorno insieme, ogni amico può facilitare un compito al giorno.'],
   ['Conoscenza|Knowledge||P|Addestrato in due campi del sapere.'],
   ['Calmare|Calm|3I|A|Un nemico vivente non attacca per un round.'],
-  ['Assistenza abile|Able Assistance||P|Quando aiuti, il compito è sempre facilitato di un passo.'],
-  ['Maestro dell\'intrattenimento|Master Entertainer||P|L\'Ispirazione facilita di due passi.']
+  ['Assistenza abile|Able Assistance||P|Quando aiuti, il compito è sempre facilitato di un grado.'],
+  ['Maestro dell\'intrattenimento|Master Entertainer||P|L\'Ispirazione facilita di due gradi.']
 ]);
 TS.focus('Porta Armi con Licenza', 'Is Licensed to Carry', 'Terra', 'p. 66', false, 'Abiti, armatura leggera o media, due armi (una da fuoco con tre caricatori), cellulare, 800 €', [
   ['Pistolero|Gunner||P|+1 danno con le armi da fuoco.', 'Pratico di armi da fuoco|Practiced With Guns||P|Nessuna penalità con le armi da fuoco.'],
   ['Colpo preciso|Careful Shot||P|Impegno sul danno con Velocità o Intelletto; mirando un turno ogni livello dà +5.'],
   ['Pistolero addestrato|Trained Gunner||P|A scelta: addestrato con le armi da fuoco, oppure Raffica (2 S).'],
-  ['Colpo istantaneo|Snapshot||P|Due attacchi in un\'azione; il secondo ostacolato di due passi.'],
+  ['Colpo istantaneo|Snapshot||P|Due attacchi in un\'azione; il secondo ostacolato di due gradi.'],
   ['Pistolero leggendario|Legendary Gunner||P|A scelta: addestrato/specializzato, oppure Raffica ad arco (3 S).'],
   ['Colpo speciale|Special Shot||P|-1 danno per colpire un punto preciso (disarmare, azzoppare, sganciare).']
 ]);
@@ -136,7 +136,7 @@ TS.focus('Opera sotto Copertura', 'Operates Undercover', 'Terra', 'p. 72', true,
   ['Agente provocatore|Agent Provocateur||P|Addestrato in un\'arma, oppure demolizioni, oppure furtività e scasso.'],
   ['Fregare tutti|Pull a Fast One|3I|P|Truffe, borseggi e raggiri come se fossero di un livello inferiore.'],
   ['Usare ciò che c\'è|Using What\'s Available|4I|A|Con materiali di fortuna crei una risorsa temporanea.'],
-  ['Affidarsi alla sorte|Trust to Luck|3I|P|Tiri 1d6: pari = facilitato di due passi; 1 = ostacolato di uno.', 'Assassino|Assassin|5M|A|Uccidi sul colpo un nemico di livello 3 o meno.']
+  ['Affidarsi alla sorte|Trust to Luck|3I|P|Tiri 1d6: pari = facilitato di due gradi; 1 = ostacolato di uno.', 'Assassino|Assassin|5M|A|Uccidi sul colpo un nemico di livello 3 o meno.']
 ]);
 TS.focus('Risolve Misteri', 'Solves Mysteries', 'Terra', 'p. 80', true, 'Abiti, armatura leggera o media, due armi, portatile, torcia, coltello multiuso, cellulare, 300 €', [
   ['Investigatore|Investigator||P|Per l\'Impegno nei compiti di Intelletto puoi spendere da qualsiasi riserva.', 'Segugio|Sleuth||P|Addestrato in percezione.'],
@@ -176,7 +176,7 @@ TS.focus('Integra le Armi', 'Integrates Weaponry', 'Ruk', 'p. 65', false, 'Abiti
   ['Parte di me|Part of Me||A|Integri un\'arma nel braccio: +1 danno, ma perdi l\'uso della mano.', 'Pratico di armi integrate|Practiced With Integrated Weapons||P|Nessuna penalità con le armi integrate.'],
   ['Difesa armata|Weapon Defense||P|Con arma integrata sei addestrato in difesa di Velocità.'],
   ['Integrazione addestrata|Trained Integration||P|Addestrato con le armi integrate.'],
-  ['Attacco rapido|Rapid Attack|4S|A|Attacco extra durante un\'altra azione, ostacolato di un passo.'],
+  ['Attacco rapido|Rapid Attack|4S|A|Attacco extra durante un\'altra azione, ostacolato di un grado.'],
   ['Integrazione fenomenale|Phenomenal Integration||P|Specializzato con le armi integrate.'],
   ['Frenesia d\'armi|Weapon Frenzy|6S|A|Attacchi tutto ciò che è a portata, senza distinzioni.']
 ]);
@@ -192,13 +192,13 @@ TS.focus('Elabora Informazioni', 'Processes Information', 'Ruk', 'p. 76', false,
   ['Deposito di conoscenza|Knowledge Storehouse||P|Addestrato in tre campi del sapere.', 'Capacità di memoria|Storage Capacity||P|+4 Intelletto.|I:4'],
   ['Scivolare nel Canto Totale|Gliding Through the All Song||P|Accedi al Canto Totale senza ombelicale; addestrato a navigarlo.', 'Potenza di calcolo|Processing Power||P|+1 vantaggio Intelletto.|eI:1'],
   ['Dissotterrare sapere|Unearth Knowledge|4I|A|Domanda sì/no al GM (diff. 3 tipica).'],
-  ['Trovare il punto debole|Find the Undoing|4I|A|Scopri livello e debolezze di una creatura; azioni su di lei facilitate di due passi.'],
+  ['Trovare il punto debole|Find the Undoing|4I|A|Scopri livello e debolezze di una creatura; azioni su di lei facilitate di due gradi.'],
   ['Autoconservazione|Self-Preservation||P|Addestrato in difesa di Velocità e Intelletto.'],
   ['Velocità del pensiero|The Speed of Thought||P|Puoi usare l\'Intelletto al posto della Velocità.']
 ]);
 TS.focus('Rigenera i Tessuti', 'Regenerates Tissue', 'Ruk', 'p. 76', false, 'Abiti di Ruk, armatura leggera, un\'arma, ombelicale, 70 bit', [
   ['Rigenerazione|Regeneration|1I|A|Recuperi 1d6+1 Velocità o Vigore (diff. 2, crescente fino al riposo di 10 ore).'],
-  ['Immunità alle tossine|Immune to Toxins||P|Immune a malattie e veleni fino al tuo grado; gli altri facilitati di due passi.'],
+  ['Immunità alle tossine|Immune to Toxins||P|Immune a malattie e veleni fino al tuo grado; gli altri facilitati di due gradi.'],
   ['Indurre rigenerazione|Induce Regeneration|2I+3M|A|Trapianti carne: un alleato recupera 1d6 (diff. 3).'],
   ['Generare un carapace|Generate Carapace|4M|A|+2 Armatura per circa 10 minuti.'],
   ['Rigenerazione superiore|Greater Regeneration|6I|A|Vigore e Velocità al massimo (diff. 2, crescente).'],
@@ -207,7 +207,7 @@ TS.focus('Rigenera i Tessuti', 'Regenerates Tissue', 'Ruk', 'p. 76', false, 'Abi
 TS.focus('Si Clona', 'Spawns', 'Ruk', 'p. 81', false, 'Abiti di Ruk, armatura leggera, un\'arma, ombelicale, 30 bit e un clone', [
   ['Un amico in te stesso|Friend in Yourself||P|Un clone di livello 2 ti accompagna e ti fa da risorsa.'],
   ['Legame psichico|Psychic Bond||P|Telepatia con il clone; puoi percepire ciò che percepisce.'],
-  ['Clone d\'aiuto|Helpful Clone||P|Se il clone ti aiuta, il compito è facilitato di un passo.'],
+  ['Clone d\'aiuto|Helpful Clone||P|Se il clone ti aiuta, il compito è facilitato di un grado.'],
   ['Clone di copertura|Covering Clone||P|Difese di Velocità facilitate; il clone assorbe i colpi.', 'Clone migliorato|Improved Clone||P|Il clone sale a livello 4.'],
   ['Generazione forzata|Force Spawning|5M|A|Crei subito un clone di livello 3 per un minuto; scendi di un gradino sulla traccia dei danni.'],
   ['Trasferimento psichico|Psychic Transfer|5I|A|Scambi la mente con il clone.', 'Clone migliorato|Improved Clone||P|Il clone sale a livello 5.']

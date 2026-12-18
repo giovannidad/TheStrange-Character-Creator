@@ -95,6 +95,18 @@ dialog::backdrop { background: rgba(0,0,0,.65); }
 header#top > button { flex: none; white-space: nowrap; }
 body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 main { width: 100%; flex: 1; }
+#splash { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6px; padding: 20px; text-align: center; background: radial-gradient(circle at 50% 40%, #2c1c55, var(--bg) 70%);
+  transition: opacity .35s, visibility .35s; animation: splash-gone 0s 30s forwards; }
+#splash.off { opacity: 0; visibility: hidden; }
+#splash .logo { width: min(62vw, 260px, 45vh); aspect-ratio: 1; overflow: visible; }
+#splash h1 { margin: 14px 0 0; font-size: 1.5rem; line-height: 1.25; }
+#splash p { margin: 0; color: var(--mut); font-size: .86rem; }
+#splash-status { min-height: 1.45em; margin-top: 14px !important; color: var(--acc2) !important; }
+@keyframes splash-gone { to { visibility: hidden; } }
+.namegen { margin-top: 8px; }
+.namegen select { width: auto; flex: 1 1 140px; }
+.namegen button { flex: 1 1 140px; }
 footer#foot { align-self: flex-end; padding: 0 14px; font-size: .74rem; color: var(--mut); text-align: right; }
 footer#foot a { color: var(--acc2); }
 footer#foot button { margin-left: 8px; }

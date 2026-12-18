@@ -10,13 +10,15 @@ Apri https://giovannidad.github.io/TheStrange-Character-Creator/
 - **Android (Chrome):** menu > Installa app
 - **Computer (Chrome, Edge):** icona di installazione nella barra degli indirizzi
 
-L'app si aggiorna da sola all'avvio, quando c'è connessione. Numero di versione e autore sono in basso a destra.
+All'avvio una schermata mostra logo, nome e versione mentre l'app, se c'è connessione, cerca e installa gli aggiornamenti. Numero di versione e autore sono in basso a destra.
 
 ## Creare un personaggio
 
 **Crea manualmente** guida in cinque passi: identità e tipo, riserve (6 punti), descrittore, focus, poteri e scelte richieste.
 
 **Genera a caso** crea un personaggio completo: scegli ricorsione, tipo e nazionalità del nome (italiana, inglese/americana, francese, tedesca, spagnola, giapponese) o lasci al caso, rigeneri finché vuoi, poi premi *Tieni*.
+
+**Solo il nome:** puoi scriverlo a mano o generarlo (*Genera solo il nome*) durante la creazione, nella scheda *Storia* o nella finestra del personaggio casuale; su una scheda esistente c'è anche *Azioni → Cambia nome*.
 
 Vincoli applicati:
 

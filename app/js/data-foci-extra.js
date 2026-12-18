@@ -44,7 +44,7 @@ TS.focus('Dà i Nomi', 'Names', 'Ardeyn', 'Opzioni p. 66', false, 'Abiti da stud
   ['Nome|Name|1I|A|Scopri il nome comune di persona, creatura o oggetto vicino.', 'Onomastica|Onomatology||P|Addestrato su origine e uso dei nomi.'],
   ['Rubare il nome|Steal Name|2I|A|Il bersaglio resta interdetto fino a un minuto cercando il proprio nome.', 'Fusione di nome|Name Meld|1I|P|Leggi anche i suoi pensieri superficiali.'],
   ['Anti-nome|Anti-Name|3+I|A|2 danni che ignorano l\'Armatura a 3 bersagli.'],
-  ['Nominare oggetto o forza|Name Object or Force|4+I|P|Un compito che coinvolge ciò che nomini è facilitato di due passi.'],
+  ['Nominare oggetto o forza|Name Object or Force|4+I|P|Un compito che coinvolge ciò che nomini è facilitato di due gradi.'],
   ['Comandare il nome|Command Name|6+I|A|Controlli a voce per due round chi hai privato del nome.'],
   ['Cambiare nome|Change Name|7+I|A|Trasformi chi hai privato del nome (livello 2 o meno) in un animale.']
 ]);
@@ -116,8 +116,8 @@ TS.focus('Caccia Zombi', 'Hunts Zombies', 'Speciale', 'Opzioni p. 52', false, 'T
 ]);
 TS.focus('Interpreta la Legge', 'Interprets the Law', 'Terra', 'Opzioni p. 54', false, 'Completo, occhiali da sole, valigetta, pistola leggera, portafogli, belle scarpe, 500 €', [
   ['Dichiarazione d\'apertura|Opening Statement||P|Addestrato in persuasione, inganno e scoprire menzogne.', 'Conoscenza della legge|Knowledge of the Law||P|Addestrato in diritto.'],
-  ['Dibattito|Debate|3I|A|Con un minuto di arringa la decisione va a tuo favore (o compiti facilitati di due passi).'],
-  ['Assistenza abile|Able Assistance||P|Aiutando in ricerche facilitati di un passo.', 'Mente acuta|Keen Mind||P|+1 vantaggio Intelletto.|eI:1'],
+  ['Dibattito|Debate|3I|A|Con un minuto di arringa la decisione va a tuo favore (o compiti facilitati di due gradi).'],
+  ['Assistenza abile|Able Assistance||P|Aiutando in ricerche facilitati di un grado.', 'Mente acuta|Keen Mind||P|+1 vantaggio Intelletto.|eI:1'],
   ['Obiezione|Objection|3I|A|Il bersaglio non può agire per un round.'],
   ['Nessuno lo sa meglio|No One Knows Better||P|Addestrato in due abilità sociali o di ricerca.'],
   ['Principe del foro|Master Barrister||P|+5 Intelletto.|I:5', 'Praticante legale|Legal Intern||P|Un seguace di livello 4.']
@@ -128,7 +128,7 @@ TS.focus('È Idolatrato da Milioni', 'Is Idolized by Millions', 'Terra', 'Opzion
   ['Fan devoto|Devoted Groupie||P|Un fan di livello 3 che ti segue.'],
   ['Luce da stella|Captivate With Starshine||A|Tieni l\'attenzione dei PNG di livello 2 finché parli.', 'Fan capace|Capable Groupie||P|Il fan sale a livello 4.'],
   ['Lei non sa chi sono io|Do You Know Who I Am|3I|A|Il nemico non può agire per un round.'],
-  ['Oltre il copione|Transcend the Script|5I|A|Discorso che facilita di due passi un compito degli alleati entro un\'ora.', 'Fan zelante|Zealous Groupie||P|Il fan sale a livello 5.']
+  ['Oltre il copione|Transcend the Script|5I|A|Discorso che facilita di due gradi un compito degli alleati entro un\'ora.', 'Fan zelante|Zealous Groupie||P|Il fan sale a livello 5.']
 ]);
 TS.focus('Impara in Fretta', 'Learns Quickly', 'Terra', 'Opzioni p. 61', true, 'Abiti moderni, cellulare, due biglietti del cinema, 100 €', [
   ['Acque chete|Still Waters Run Deep||P|+3 Intelletto.|I:3', 'Ecco il problema|There\'s Your Problem||P|Addestrato nel risolvere problemi pratici.'],
@@ -140,7 +140,7 @@ TS.focus('Impara in Fretta', 'Learns Quickly', 'Terra', 'Opzioni p. 61', true, '
 ]);
 TS.focus('Padroneggia il Wuxia', 'Masters Wuxia', 'Speciale', 'Opzioni p. 64', false, 'Abiti, trench di pelle, cappello, due armi, amuleto ereditario, 200 €', [
   ['Pugno elementale|Elemental Fist||P|Scegli: chi (+3 Velocità), fuoco (brucia 1 a round), fulmine (+1 danno o intontisce), ombra (attacco facilitato).'],
-  ['Turbine di colpi|Flurry|2+S|P|Attacco in mischia extra, ostacolato di un passo.'],
+  ['Turbine di colpi|Flurry|2+S|P|Attacco in mischia extra, ostacolato di un grado.'],
   ['Imparare la via|Learning the Way||P|Addestrato nelle armi da mischia medie o +2 danni col Pugno.', 'Balzo wuxia|Wuxia Leap|5S|A|Salti e attacchi lungo il percorso.'],
   ['Pelle elementale|Elemental Skin|4S|A|Aura dell\'elemento per 10 minuti con un effetto difensivo.'],
   ['Padroneggiare la via|Mastering the Way|4S|P|Ritiri un attacco col Pugno e tieni il migliore.'],
@@ -148,7 +148,7 @@ TS.focus('Padroneggia il Wuxia', 'Masters Wuxia', 'Speciale', 'Opzioni p. 64', f
 ]);
 TS.focus('Non Ha Bisogno di Armi', 'Needs No Weapon', 'Terra', 'Opzioni p. 68', true, 'Abiti, fasce per le mani, coltello da allenamento, bevanda energetica, smartphone, multiuso, 250 €', [
   ['Pugni, gomiti e ginocchia|Fists, Elbows, and Knees of Fury||P|+2 danni disarmato.', 'Duro come l\'acciaio|Tough As Nails||P|+1 Armatura se non indossi armatura.'],
-  ['Volgere lo svantaggio|Advantage to Disadvantage|2S|A|Attacchi e disarmi il nemico (ostacolato di un passo).', 'Stile di lotta|Fighting Style||P|Addestrato negli attacchi disarmati.'],
+  ['Volgere lo svantaggio|Advantage to Disadvantage|2S|A|Attacchi e disarmi il nemico (ostacolato di un grado).', 'Stile di lotta|Fighting Style||P|Addestrato negli attacchi disarmati.'],
   ['Muoversi come l\'acqua|Moving Like Water|3S|A|Un minuto: attacchi e difesa di Velocità facilitati.'],
   ['Deviare i colpi|Deflect Attacks|4S|A|Un minuto: eviti automaticamente i proiettili.'],
   ['Attacco stordente|Stunning Attack|4M|A|Il nemico perde la prossima azione.'],
