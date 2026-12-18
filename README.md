@@ -1,4 +1,4 @@
-# Ricorsore – schede per The Strange
+# The Strange Character Creator
 
 *[English version](README.en.md)*
 

@@ -130,7 +130,7 @@
         });
         objs[pagesId] = '<</Type /Pages /Count ' + pages.length + ' /Kids [' + pages.map(function (p) { return p.id + ' 0 R'; }).join(' ') + ']>>';
         objs[catalog] = '<</Type /Catalog /Pages ' + pagesId + ' 0 R /AcroForm <</Fields [' + fields.map(function (f) { return f + ' 0 R'; }).join(' ') + '] /NeedAppearances true /DR <</Font <</F1 ' + font + ' 0 R /F2 ' + bold + ' 0 R>>>> /DA (/F1 10 Tf 0 g)>>>>';
-        const info = add('<</Title ' + str(title) + ' /Producer (Ricorsore)>>');
+        const info = add('<</Title ' + str(title) + ' /Producer (The Strange Character Creator)>>');
         let out = '%PDF-1.6\n%\xE2\xE3\xCF\xD3\n';
         const offsets = [];
         for (let i = 1; i < objs.length; i++) { offsets[i] = out.length; out += i + ' 0 obj\n' + objs[i] + '\nendobj\n'; }

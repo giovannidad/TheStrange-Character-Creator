@@ -97,7 +97,7 @@
   }
 
   function home() {
-    header('Ricorsore', 'Schede personaggio per The Strange');
+    header('The Strange Character Creator', 'Schede personaggio in italiano');
     $('#tabs').innerHTML = '';
     const list = db.chars.map(function (c) {
       return '<button class="card tipo" data-act="open" data-id="' + c.id + '"><h3>' + esc(c.name || 'Senza nome') + '</h3>' +
