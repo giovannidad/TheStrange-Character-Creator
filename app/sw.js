@@ -1,5 +1,5 @@
 // Funziona offline. Cambia VERSIONE a ogni modifica dei file.
-const VERSION = 'ricorsore-v4';
+const VERSION = 'ricorsore-v5';
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/data-base.js', 'js/data-types.js', 'js/data-descriptors.js', 'js/data-foci-core.js', 'js/data-foci-extra.js',
   'js/data-equip.js', 'js/rules.js', 'js/generator.js', 'js/pdf.js', 'js/app.js',

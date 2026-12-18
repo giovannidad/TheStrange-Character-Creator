@@ -1,8 +1,16 @@
 // Generatore casuale: segue gli stessi vincoli della creazione manuale.
 (function () {
   const R = TS.rules;
-  const FIRST = ['Ada', 'Bruno', 'Carla', 'Dario', 'Elena', 'Fabio', 'Gaia', 'Ivo', 'Livia', 'Marco', 'Nadia', 'Orlando', 'Petra', 'Rocco', 'Silvia', 'Tommaso', 'Vera', 'Zeno'];
-  const LAST = ['Valli', 'Serra', 'Moretti', 'Ferrante', 'Basile', 'Conti', 'Greco', 'Rinaldi', 'Sartori', 'Marchetti', 'De Luca', 'Fontana'];
+  // Nomi e cognomi per nazionalità.
+  const n = function (label, first, last) { return { label: label, first: first.split(', '), last: last.split(', ') }; };
+  TS.names = {
+    it: n('Italiana', 'Ada, Bruno, Carla, Dario, Elena, Fabio, Gaia, Ivo, Livia, Marco, Nadia, Orlando, Petra, Rocco, Silvia, Tommaso, Vera, Zeno', 'Valli, Serra, Moretti, Ferrante, Basile, Conti, Greco, Rinaldi, Sartori, Marchetti, De Luca, Fontana'),
+    en: n('Inglese / americana', 'Alice, Ben, Claire, Daniel, Emma, Frank, Grace, Henry, Iris, Jack, Lucy, Miles, Nora, Owen, Ruby, Samuel, Tessa, Wade', 'Archer, Bennett, Carter, Dawson, Ellis, Fletcher, Harper, Hayes, Morgan, Parker, Reed, Walker'),
+    fr: n('Francese', 'Amélie, Antoine, Camille, Chloé, Élodie, Étienne, Hugo, Inès, Julien, Léa, Lucas, Manon, Mathis, Noémie, Rémi, Théo', 'Bernard, Dubois, Durand, Fontaine, Girard, Lambert, Laurent, Lefèvre, Martin, Moreau, Petit, Roux'),
+    de: n('Tedesca', 'Anja, Bastian, Clara, Dieter, Elke, Felix, Greta, Hanna, Jonas, Katrin, Lukas, Mara, Moritz, Nina, Stefan, Till', 'Becker, Fischer, Hoffmann, Keller, Krüger, Lange, Müller, Richter, Schmidt, Schneider, Vogel, Wagner'),
+    es: n('Spagnola', 'Alba, Álvaro, Carmen, Diego, Elena, Hugo, Inés, Javier, Lucía, Marcos, Marta, Nicolás, Pablo, Rocío, Sergio, Valeria', 'Castro, Delgado, García, Herrera, López, Martínez, Navarro, Ortega, Romero, Ruiz, Serrano, Vega'),
+    jp: n('Giapponese', 'Aiko, Daichi, Emi, Haruto, Hina, Kaito, Kenji, Mika, Naoki, Ren, Riko, Sakura, Sora, Takumi, Yui, Yuto', 'Abe, Fujita, Hayashi, Ito, Kato, Kobayashi, Mori, Nakamura, Sato, Suzuki, Tanaka, Watanabe')
+  };
 
   const pick = function (list, rnd) { return list[Math.floor(rnd() * list.length)]; };
   const shuffle = function (list, rnd) {
@@ -36,11 +44,12 @@
     form.money = amount ? String(amount) : '';
   }
 
-  // opts: { recursion, typeId } (vuoti = a caso)
+  // opts: { recursion, typeId, nation } (vuoti = a caso)
   TS.randomCharacter = function (opts, rnd) {
     opts = opts || {}; rnd = rnd || Math.random;
     const c = R.newCharacter(), form = c.forms[0];
-    c.name = pick(FIRST, rnd) + ' ' + pick(LAST, rnd);
+    const names = TS.names[opts.nation] || TS.names[pick(Object.keys(TS.names), rnd)];
+    c.name = pick(names.first, rnd) + ' ' + pick(names.last, rnd);
     c.typeId = opts.typeId || pick(TS.types, rnd).id;
     c.descriptorId = pick(TS.descriptors, rnd).id;
     form.recursion = opts.recursion || pick(TS.recursions.slice(0, 3), rnd);

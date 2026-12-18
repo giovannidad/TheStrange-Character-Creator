@@ -14,7 +14,7 @@ Apri https://giovannidad.github.io/TheStrange-Character-Creator/
 
 **Crea manualmente** guida in cinque passi: identità e tipo, riserve (6 punti), descrittore, focus, poteri e scelte richieste.
 
-**Genera a caso** crea un personaggio completo: scegli ricorsione e tipo o lasci al caso, rigeneri finché vuoi, poi premi *Tieni*.
+**Genera a caso** crea un personaggio completo: scegli ricorsione, tipo e nazionalità del nome (italiana, inglese/americana, francese, tedesca, spagnola, giapponese) o lasci al caso, rigeneri finché vuoi, poi premi *Tieni*.
 
 Vincoli applicati:
 

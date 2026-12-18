@@ -402,6 +402,7 @@
     const powers = R.abilities(c).filter(function (a) { return a.picked || (a.source === 'focus'); }).map(function (a) { return a.name; });
     dlg.innerHTML = '<h3>Personaggio casuale</h3><div class="fields" style="margin-top:8px">' +
       '<label>Ricorsione<select id="rrec">' + opt('', 'A caso', opts.recursion) + TS.recursions.slice(0, 3).map(function (r) { return opt(r, r, opts.recursion); }).join('') + '</select></label>' +
+      '<label>Nazionalità del nome<select id="rnat">' + opt('', 'A caso', opts.nation) + Object.keys(TS.names).map(function (k) { return opt(k, TS.names[k].label, opts.nation); }).join('') + '</select></label>' +
       '<label>Tipo<select id="rtype">' + opt('', 'A caso', opts.typeId) + TS.types.map(function (t) { return opt(t.id, t.name, opts.typeId); }).join('') + '</select></label></div>' +
       '<p><b>' + esc(c.name) + '</b><br>' + sentence(c) + '</p>' +
       '<p class="mut">' + STATS.map(function (k) { return TS.stats[k] + ' ' + s.pool[k]; }).join(' · ') + '<br>Abilità: ' +
@@ -458,8 +459,8 @@
   const ACT = {
     home: function () { ui.wizard = null; ui.choosing = false; go('home'); },
     'new': function () { ui.wizard = { c: R.newCharacter(), step: 0 }; go('wizard'); },
-    random: function () { randomDialog({ recursion: 'Terra', typeId: '' }); },
-    reroll: function () { randomDialog({ recursion: $('#rrec').value, typeId: $('#rtype').value }); },
+    random: function () { randomDialog({ recursion: 'Terra', typeId: '', nation: ui.nation || '' }); },
+    reroll: function () { ui.nation = $('#rnat').value; randomDialog({ recursion: $('#rrec').value, typeId: $('#rtype').value, nation: ui.nation }); },
     'keep-random': function () {
       const c = ui.random; ui.random = null; $('#dlg').close();
       db.chars.push(c); db.current = c.id; ui.tab = 'scheda'; ui.effort = 0; save(); go('sheet');
@@ -616,7 +617,9 @@
 
   document.addEventListener('change', function (e) {
     const el = e.target, c = ui.screen === 'home' ? null : target();
-    if (el.id === 'file' && el.files[0]) {
+    if (el.id === 'rnat' || el.id === 'rrec' || el.id === 'rtype') {
+      ACT.reroll();
+    } else if (el.id === 'file' && el.files[0]) {
       el.files[0].text().then(importJSON).catch(function () { toast('File non valido: serve un JSON salvato da questa app.'); });
     } else if (el.dataset.gmdrag !== undefined) {
       c.gmDrag = el.checked;

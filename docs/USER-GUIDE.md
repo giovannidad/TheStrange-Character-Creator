@@ -16,7 +16,7 @@ Open https://giovannidad.github.io/TheStrange-Character-Creator/
 
 *Crea manualmente* walks through five steps: identity and type, pools (6 points), descriptor, focus, powers and required choices.
 
-*Genera a caso* builds a complete character: pick recursion and type or leave them random, reroll as you like, then press *Tieni* (keep).
+*Genera a caso* builds a complete character: pick recursion, type and name nationality (Italian, English/American, French, German, Spanish, Japanese) or leave them random, reroll as you like, then press *Tieni* (keep).
 
 Constraints applied:
 

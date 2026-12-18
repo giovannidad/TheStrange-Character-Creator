@@ -86,6 +86,10 @@ for (let i = 0; i < 4000; i++) {
   seenFoci.add(g.forms[0].focusId);
   if (i < 50) TS.buildPDF(g);
 }
+for (const [k, set] of Object.entries(TS.names)) {
+  const g = TS.randomCharacter({ nation: k }, rnd);
+  assert.ok(set.first.some((f) => g.name.startsWith(f + ' ') && set.last.includes(g.name.slice(f.length + 1))), k + ': ' + g.name);
+}
 assert.ok(seenFoci.size > 50, 'poca varietà: ' + seenFoci.size);
 
 c.name = 'Ève (prova) \\ Dàrio'; c.notes = 'riga uno\nriga due – “virgolette” €';
