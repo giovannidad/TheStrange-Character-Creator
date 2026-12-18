@@ -20,7 +20,7 @@ assert.equal(new Set(TS.foci.map((f) => f.id)).size, TS.foci.length, 'id focus d
 assert.equal(TS.foci.length, 62);
 assert.equal(TS.descriptors.length, 32);
 
-// Esempio del manuale (p. 412): Vettore affascinante, punti 3/1/2 -> 13/11/12
+// Esempio del manuale (p. 412): Vector affascinante, punti 3/1/2 -> 13/11/12
 const c = R.newCharacter();
 c.free = { M: 3, S: 1, I: 2 };
 let s = R.stats(c);

@@ -113,7 +113,7 @@
   // Restituisce HTML: tipo, descrittore e focus in grassetto.
   function sentence(c) {
     const f = R.focus(c), b = function (s) { return '<b>' + esc(s) + '</b>'; };
-    return 'Un ' + b(R.type(c).name) + ' ' + b(R.descriptor(c).name) + ' che ' + (f ? b(f.name) : '…');
+    return (/^S/.test(R.type(c).name) ? 'Uno ' : 'Un ') + b(R.type(c).name) + ' ' + b(R.descriptor(c).name) + ' che ' + (f ? b(f.name) : '…');
   }
 
   /* ---------- creazione guidata ---------- */

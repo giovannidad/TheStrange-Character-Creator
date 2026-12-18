@@ -16,7 +16,7 @@
 
   const T = [
     {
-      id: 'vettore', name: 'Vettore', en: 'Vector', page: 25,
+      id: 'vettore', name: 'Vector', en: 'Vector', page: 25,
       blurb: 'Persona d\'azione: atleti, soldati, esploratori. Usa le Mosse.',
       pools: { M: 10, S: 10, I: 8 }, edge: { M: 1, S: 1, I: 0 },
       cyphers: [2, 2, 3, 3, 4, 4], powers: 'Mosse', power: 'Mossa',
@@ -24,7 +24,7 @@
         1: ['Difensivo|Defensive||P|Addestrato nelle difese di Velocità quando non indossi armatura.',
           'Pratico di tutte le armi|Practiced With All Weapons||P|Puoi usare qualsiasi arma senza penalità.',
           'Abilità fisiche|Physical Skills||P|Addestrato in due a scelta tra equilibrio, arrampicata, salto, corsa e nuoto.',
-          trans + 'Il Vettore dà il meglio nel facilitarla.'],
+          trans + 'Il Vector dà il meglio nel facilitarla.'],
         2: ['Abilità fisica|Physical Skill||P|Addestrato in un\'altra abilità fisica.',
           'Abilità di difesa|Skill With Defense||P|Addestrato in un tipo di difesa (Vigore, Velocità o Intelletto). Ripetibile.', reach],
         3: ['Uso esperto dei cypher|Expert Cypher Use||P|Puoi portare tre cypher.', skillAtk],
@@ -150,14 +150,14 @@
       }
     },
     {
-      id: 'spinner', name: 'Tessitore', en: 'Spinner', page: 38,
+      id: 'spinner', name: 'Spinner', en: 'Spinner', page: 38,
       blurb: 'Affabulatore, leader, manipolatore. Usa gli Stratagemmi (twist).',
       pools: { M: 9, S: 9, I: 10 }, edge: { M: 0, S: 1, I: 1 },
       cyphers: [2, 2, 3, 3, 4, 4], powers: 'Stratagemmi', power: 'Stratagemma',
       auto: {
         1: ['Pratico di armi leggere e medie|Practiced With Light and Medium Weapons||P|Le armi pesanti sono ostacolate di un passo.',
           'Manipolatore|Manipulator||P|Addestrato in ingannare, persuadere o intimidire (uno a scelta).',
-          trans + 'Il Tessitore dà il meglio nell\'accelerarla.'],
+          trans + 'Lo Spinner dà il meglio nell\'accelerarla.'],
         2: [skillFree, reach],
         3: ['Uso esperto dei cypher|Expert Cypher Use||P|Puoi portare tre cypher.', skillFree],
         4: [skillFree],
@@ -207,7 +207,7 @@
           'Aura ripugnante|Foul Aura|5+I|A|Un oggetto emana per un giorno un\'aura di paura verso un tipo di creature.',
           'Stimolare|Stimulate|6I|A|La prossima azione di chi tocchi è facilitata di tre passi.'],
         6: ['Frantumare la mente|Shatter Mind|7+I|A|Riduci in stato vegetativo un bersaglio di livello 1 (l\'Impegno alza il livello).',
-          'Fortuna del Tessitore|Spinner\'s Luck||P|Se fallisci, trasformi il dado in un 20 naturale; una volta tra due recuperi da 10 ore.']
+          'Fortuna dello Spinner|Spinner\'s Luck||P|Se fallisci, trasformi il dado in un 20 naturale; una volta tra due recuperi da 10 ore.']
       }
     }
   ];
