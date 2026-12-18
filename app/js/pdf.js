@@ -1,0 +1,310 @@
+// Genera un PDF A4 con moduli (AcroForm) senza librerie esterne.
+// I valori di gioco sono campi modificabili; le carte dei poteri sono testo.
+(function () {
+  const W = 595, H = 842, M = 36;
+
+  // Larghezze di Helvetica (codici 32-126), in millesimi.
+  const WIDTHS = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015,
+    667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333,
+    556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584];
+  const EXTRA = { '€': 128, '‘': 145, '’': 146, '“': 147, '”': 148, '•': 149, '–': 150, '—': 151, '…': 133 };
+  const REPL = { '→': '>', '−': '-', '✓': 'x' };
+
+  // Testo -> byte WinAnsi (come stringa di caratteri 0-255).
+  function ansi(s) {
+    let out = '';
+    for (const ch of String(s == null ? '' : s)) {
+      const code = ch.codePointAt(0);
+      if (code === 10 || (code >= 32 && code < 127) || (code >= 160 && code < 256)) out += ch;
+      else if (EXTRA[ch]) out += String.fromCharCode(EXTRA[ch]);
+      else if (REPL[ch]) out += REPL[ch];
+      else if (code !== 13) out += '?';
+    }
+    return out;
+  }
+  const lit = function (s) { return '(' + ansi(s).replace(/[\\()]/g, '\\$&').replace(/\n/g, '\\n') + ')'; };
+
+  // Valori dei campi e metadati: ASCII così com'è, altrimenti UTF-16BE.
+  function str(s) {
+    s = String(s == null ? '' : s).replace(/\r/g, '');
+    if (/^[\n\x20-\x7e]*$/.test(s)) return lit(s);
+    let hex = 'FEFF';
+    for (let i = 0; i < s.length; i++) hex += s.charCodeAt(i).toString(16).padStart(4, '0');
+    return '<' + hex.toUpperCase() + '>';
+  }
+
+  function width(s, size) {
+    let n = 0;
+    for (const ch of ansi(s)) {
+      const base = ch.normalize('NFD').charCodeAt(0);
+      n += WIDTHS[base - 32] || 556;
+    }
+    return n * size / 1000;
+  }
+
+  function wrap(text, size, max) {
+    const lines = [];
+    String(text == null ? '' : text).split('\n').forEach(function (par) {
+      let line = '';
+      par.split(' ').forEach(function (word) {
+        while (width(word, size) > max) {
+          let cut = word.length - 1;
+          while (cut > 1 && width(word.slice(0, cut), size) > max) cut--;
+          if (line) { lines.push(line); line = ''; }
+          lines.push(word.slice(0, cut));
+          word = word.slice(cut);
+        }
+        const test = line ? line + ' ' + word : word;
+        if (width(test, size) > max) { lines.push(line); line = word; } else line = test;
+      });
+      lines.push(line);
+    });
+    return lines;
+  }
+
+  const num = function (n) { return Math.round(n * 100) / 100; };
+
+  function Doc(title) {
+    const objs = [null];           // oggetti numerati da 1
+    const reserve = function () { objs.push(''); return objs.length - 1; };
+    const add = function (body) { const id = reserve(); objs[id] = body; return id; };
+    const stream = function (dict, data) { return '<<' + dict + ' /Length ' + data.length + '>>\nstream\n' + data + '\nendstream'; };
+    const catalog = reserve(), pagesId = reserve();
+    const font = add('<</Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding>>');
+    const bold = add('<</Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding>>');
+    const res = '/Resources <</Font <</F1 ' + font + ' 0 R /F2 ' + bold + ' 0 R>>>>';
+    const pages = [], fields = [], names = {};
+    let page = null;
+
+    const api = {
+      y: M,   // coordinate dall'alto della pagina
+      newPage: function () {
+        page = { id: reserve(), ops: [], annots: [] };
+        pages.push(page);
+        api.y = M;
+      },
+      text: function (x, y, s, size, opt) {
+        opt = opt || {};
+        const color = opt.color || '0.1 0.08 0.18';
+        page.ops.push('BT /' + (opt.bold ? 'F2' : 'F1') + ' ' + size + ' Tf ' + color + ' rg ' + num(x) + ' ' + num(H - y) + ' Td ' + lit(s) + ' Tj ET');
+      },
+      rect: function (x, y, w, h, fill, stroke) {
+        page.ops.push((fill ? fill + ' rg ' : '') + (stroke ? stroke + ' RG 0.8 w ' : '') + num(x) + ' ' + num(H - y - h) + ' ' + num(w) + ' ' + num(h) + ' re ' + (fill && stroke ? 'B' : fill ? 'f' : 'S'));
+      },
+      field: function (name, x, y, w, h, value, opt) {
+        opt = opt || {};
+        names[name] = (names[name] || 0) + 1;
+        if (names[name] > 1) name += '_' + names[name];
+        const size = opt.size || 10, face = opt.bold ? '/F2' : '/F1', multi = !!opt.multi, align = opt.align || 0;
+        const v = String(value == null ? '' : value);
+        const lines = multi ? wrap(v, size, w - 6) : [v];
+        let ap = '0.95 0.94 0.98 rg 0 0 ' + num(w) + ' ' + num(h) + ' re f\n/Tx BMC q 1 1 ' + num(w - 2) + ' ' + num(h - 2) + ' re W n BT ' + face + ' ' + size + ' Tf 0 g\n';
+        let ly = multi ? h - size - 2 : (h - size) / 2 + size * 0.22;
+        let px = 0, py = 0;
+        lines.forEach(function (line) {
+          const lx = align === 1 ? Math.max(2, (w - width(line, size)) / 2) : 3;
+          ap += num(lx - px) + ' ' + num(ly - py) + ' Td ' + lit(line) + ' Tj\n';
+          px = lx; py = ly; ly -= size * 1.17;
+        });
+        ap += 'ET Q EMC';
+        const apId = add(stream('/Type /XObject /Subtype /Form /BBox [0 0 ' + num(w) + ' ' + num(h) + '] ' + res, ap));
+        const id = add('<</Type /Annot /Subtype /Widget /FT /Tx /T ' + lit(name) + ' /V ' + str(v) + ' /DV ' + str(v) +
+          ' /Rect [' + [x, H - y - h, x + w, H - y].map(num).join(' ') + '] /F 4 /P ' + page.id + ' 0 R /Q ' + align + (multi ? ' /Ff 4096' : '') +
+          ' /DA (' + face + ' ' + size + ' Tf 0 g) /MK <</BG [0.95 0.94 0.98]>> /AP <</N ' + apId + ' 0 R>>>>');
+        page.annots.push(id); fields.push(id);
+      },
+      check: function (name, x, y, size, on) {
+        const s = num(size), box = '0.95 0.94 0.98 rg 0 0 ' + s + ' ' + s + ' re f 0.35 0.3 0.5 RG 0.8 w 0.4 0.4 ' + num(s - 0.8) + ' ' + num(s - 0.8) + ' re S';
+        const mark = ' 0 0 0 RG 1.6 w ' + num(s * 0.2) + ' ' + num(s * 0.52) + ' m ' + num(s * 0.42) + ' ' + num(s * 0.25) + ' l ' + num(s * 0.82) + ' ' + num(s * 0.78) + ' l S';
+        const dict = '/Type /XObject /Subtype /Form /BBox [0 0 ' + s + ' ' + s + ']';
+        const yes = add(stream(dict, box + mark)), off = add(stream(dict, box));
+        const state = on ? '/Yes' : '/Off';
+        const id = add('<</Type /Annot /Subtype /Widget /FT /Btn /T ' + lit(name) + ' /V ' + state + ' /AS ' + state +
+          ' /Rect [' + [x, H - y - size, x + size, H - y].map(num).join(' ') + '] /F 4 /P ' + page.id + ' 0 R /AP <</N <</Yes ' + yes + ' 0 R /Off ' + off + ' 0 R>>>>>>');
+        page.annots.push(id); fields.push(id);
+      },
+      build: function () {
+        pages.forEach(function (p) {
+          const content = add(stream('', p.ops.join('\n')));
+          objs[p.id] = '<</Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + W + ' ' + H + '] ' + res + ' /Contents ' + content + ' 0 R /Annots [' + p.annots.map(function (a) { return a + ' 0 R'; }).join(' ') + ']>>';
+        });
+        objs[pagesId] = '<</Type /Pages /Count ' + pages.length + ' /Kids [' + pages.map(function (p) { return p.id + ' 0 R'; }).join(' ') + ']>>';
+        objs[catalog] = '<</Type /Catalog /Pages ' + pagesId + ' 0 R /AcroForm <</Fields [' + fields.map(function (f) { return f + ' 0 R'; }).join(' ') + '] /NeedAppearances true /DR <</Font <</F1 ' + font + ' 0 R /F2 ' + bold + ' 0 R>>>> /DA (/F1 10 Tf 0 g)>>>>';
+        const info = add('<</Title ' + str(title) + ' /Producer (Ricorsore)>>');
+        let out = '%PDF-1.6\n%\xE2\xE3\xCF\xD3\n';
+        const offsets = [];
+        for (let i = 1; i < objs.length; i++) { offsets[i] = out.length; out += i + ' 0 obj\n' + objs[i] + '\nendobj\n'; }
+        const xref = out.length;
+        out += 'xref\n0 ' + objs.length + '\n0000000000 65535 f \n';
+        for (let i = 1; i < objs.length; i++) out += String(offsets[i]).padStart(10, '0') + ' 00000 n \n';
+        out += 'trailer\n<</Size ' + objs.length + ' /Root ' + catalog + ' 0 R /Info ' + info + ' 0 R>>\nstartxref\n' + xref + '\n%%EOF';
+        const bytes = new Uint8Array(out.length);
+        for (let i = 0; i < out.length; i++) bytes[i] = out.charCodeAt(i) & 255;
+        return bytes;
+      }
+    };
+    return api;
+  }
+
+  TS.buildPDF = function (c) {
+    const R = TS.rules, s = R.stats(c), type = R.type(c), desc = R.descriptor(c);
+    const doc = Doc('The Strange - ' + (c.name || 'Personaggio'));
+    const inner = W - M * 2;
+    const ACC = '0.33 0.22 0.65', LINE = '0.7 0.66 0.82';
+
+    const title = function (label, x, y, w) {
+      doc.rect(x, y, w, 15, ACC);
+      doc.text(x + 5, y + 11, label.toUpperCase(), 9, { bold: true, color: '1 1 1' });
+    };
+    const labeled = function (label, name, x, y, w, value, opt) {
+      doc.text(x, y + 7, label, 7, { color: '0.4 0.36 0.52' });
+      doc.field(name, x, y + 9, w, (opt && opt.h) || 17, value, opt);
+    };
+
+    // Un foglio per ogni ricorsione: cambiano focus, poteri ed equipaggiamento.
+    c.forms.forEach(function (form, fi) {
+      const view = Object.assign({}, c, { activeForm: form.id });
+      const st = R.stats(view), focus = R.focus(view), p = 'r' + (fi + 1) + '_';
+      doc.newPage();
+      doc.text(M, M + 12, 'THE STRANGE', 18, { bold: true, color: ACC });
+      doc.text(W - M - width('Scheda del ricorsore - ' + form.recursion, 9), M + 11, 'Scheda del ricorsore - ' + form.recursion, 9);
+      let y = M + 22;
+      labeled('Nome', p + 'nome', M, y, 230, c.name, { size: 12 });
+      labeled('Giocatore', p + 'giocatore', M + 238, y, 150, c.player);
+      labeled('Grado', p + 'grado', M + 396, y, 55, R.tier(c), { align: 1, size: 12 });
+      labeled('PE', p + 'pe', M + 459, y, inner - 459, c.xp, { align: 1, size: 12 });
+      y += 31;
+      labeled('Descrittore', p + 'descrittore', M, y, 150, desc.name, { bold: true });
+      labeled('Tipo', p + 'tipo', M + 158, y, 120, type.name, { bold: true });
+      labeled('Focus', p + 'focus', M + 286, y, inner - 286, focus ? focus.name : '', { bold: true });
+      y += 34;
+
+      const boxW = (inner - 16) / 3;
+      ['M', 'S', 'I'].forEach(function (k, i) {
+        const x = M + i * (boxW + 8);
+        title(TS.stats[k], x, y, boxW);
+        const cw = (boxW - 8) / 3;
+        labeled('Attuale', p + k + '_attuale', x, y + 17, cw, Math.max(0, st.pool[k] - c.spent[k]), { align: 1, size: 14, h: 24 });
+        labeled('Massimo', p + k + '_max', x + cw + 4, y + 17, cw, st.pool[k], { align: 1, size: 14, h: 24 });
+        labeled('Vantaggio', p + k + '_vantaggio', x + (cw + 4) * 2, y + 17, cw, st.edge[k], { align: 1, size: 14, h: 24 });
+      });
+      y += 56;
+      const small = [['Impegno', 'impegno', st.effort], ['Armatura', 'armatura', st.armor], ['Limite cypher', 'limite_cypher', st.cyphers], ['Recupero 1d6+', 'recupero', st.recovery], ['Denaro', 'denaro', form.money]];
+      if (st.luck) small.push(['Fortuna', 'fortuna', Math.max(0, st.luck - c.spent.L) + '/' + st.luck]);
+      const sw = (inner - (small.length - 1) * 8) / small.length;
+      small.forEach(function (f, i) { labeled(f[0], p + f[1], M + i * (sw + 8), y, sw, f[2], { align: 1 }); });
+      y += 34;
+
+      title('Traccia dei danni', M, y, 250);
+      title('Tiri di recupero', M + 260, y, inner - 260);
+      ['Menomato', 'Debilitato', 'Morto'].forEach(function (d, i) {
+        doc.check(p + 'danno_' + d, M + 4 + i * 82, y + 21, 11, c.damage > i);
+        doc.text(M + 19 + i * 82, y + 30, d, 8);
+      });
+      const recs = (desc.extraRecovery ? ['Extra'] : []).concat(TS.recoveries);
+      const rw = (inner - 260) / recs.length;
+      recs.forEach(function (r, i) {
+        doc.check(p + 'recupero_' + i, M + 264 + i * rw, y + 21, 11, !!c.recoveries[i]);
+        doc.text(M + 278 + i * rw, y + 30, r, 8);
+      });
+      y += 42;
+
+      const half = (inner - 10) / 2;
+      // Nei campi si usa il trattino: il segno meno non esiste nei font standard del PDF.
+      const skills = R.skills(view).filter(function (k) { return k.sign; }).map(function (k) { return [k.name, k.sign.replace('−', '-')]; });
+      title('Abilità (+  ++  -)', M, y, half);
+      title('Armi e attacchi', M + half + 10, y, half);
+      const rows = Math.max(9, skills.length);
+      const shownRows = Math.min(rows, 14);
+      for (let i = 0; i < shownRows; i++) {
+        const ry = y + 17 + i * 15;
+        const sk = skills[i] || ['', ''];
+        doc.field(p + 'abilita_' + i, M, ry, half - 26, 14, sk[0], { size: 8 });
+        doc.field(p + 'abilita_liv_' + i, M + half - 24, ry, 24, 14, sk[1], { size: 8, align: 1 });
+      }
+      for (let i = 0; i < 6; i++) {
+        const ry = y + 17 + i * 15, w = form.weapons[i];
+        doc.field(p + 'arma_' + i, M + half + 10, ry, half - 34, 14, w ? w.name + (w.note ? ' (' + w.note + ')' : '') : '', { size: 8 });
+        doc.field(p + 'danni_' + i, M + inner - 32, ry, 32, 14, w ? w.damage : '', { size: 8, align: 1 });
+      }
+      const ay = y + 17 + 6 * 15 + 4;
+      doc.text(M + half + 10, ay + 7, 'Armature indossate', 7, { color: '0.4 0.36 0.52' });
+      doc.field(p + 'armature', M + half + 10, ay + 9, half, Math.max(30, 17 + shownRows * 15 - (ay - y) - 10), form.armor.map(function (a) { return a.name + ' +' + a.armor; }).join(', '), { multi: true, size: 8 });
+      y += 17 + shownRows * 15 + 8;
+
+      title('Cypher', M, y, inner);
+      const nCyph = Math.max(st.cyphers, c.cyphers.length, 3);
+      for (let i = 0; i < Math.min(nCyph, 6); i++) {
+        const x = c.cyphers[i] || {}, ry = y + 17 + i * 16;
+        doc.field(p + 'cypher_' + i, M, ry, 150, 15, x.name, { size: 8 });
+        doc.field(p + 'cypher_liv_' + i, M + 153, ry, 30, 15, x.level, { size: 8, align: 1 });
+        doc.field(p + 'cypher_eff_' + i, M + 186, ry, inner - 186, 15, x.effect, { size: 8 });
+      }
+      y += 17 + Math.min(nCyph, 6) * 16 + 8;
+
+      title('Equipaggiamento', M, y, half);
+      title('Note', M + half + 10, y, half);
+      const restH = H - M - y - 17;
+      const gear = form.gear || (focus ? focus.equip : '');
+      doc.field(p + 'equipaggiamento', M, y + 17, half, restH, gear, { multi: true, size: 9 });
+      doc.field(p + 'note', M + half + 10, y + 17, half, restH, c.notes, { multi: true, size: 9 });
+    });
+
+    // Storia
+    doc.newPage();
+    let y = M;
+    const allSkills = R.skills(c).filter(function (k) { return k.sign; });
+    const blocks = [['Come hai scoperto lo Strange', 'origine', c.origin, 30], ['Background', 'background', c.background, 170]];
+    c.forms.forEach(function (f, i) {
+      blocks.push(['Aspetto e legami - ' + f.recursion, 'aspetto_' + i, [f.look, f.connection].filter(Boolean).join('\n'), 70]);
+    });
+    blocks.push(['Artefatti', 'artefatti', c.artifacts, 70]);
+    blocks.push(['Tratti del descrittore', 'tratti', desc.traits.join('\n'), 60]);
+    blocks.push(['Avanzamenti', 'avanzamenti', c.bought.map(function (b, i) { return 'Grado ' + (Math.floor(i / 4) + 1) + ': ' + b.note; }).join('\n'), 120]);
+    if (allSkills.length > 14) blocks.push(['Altre abilità', 'altre_abilita', allSkills.slice(14).map(function (k) { return k.sign.replace('−', '-') + ' ' + k.name; }).join('\n'), 90]);
+    blocks.forEach(function (b) {
+      if (y + 17 + b[3] > H - M) { doc.newPage(); y = M; }
+      title(b[0], M, y, inner);
+      doc.field(b[1], M, y + 17, inner, b[3], b[2], { multi: true, size: 9 });
+      y += b[3] + 25;
+    });
+
+    // Carte dei poteri, due colonne
+    const seen = {}, cards = [];
+    c.forms.forEach(function (form) {
+      const view = Object.assign({}, c, { activeForm: form.id });
+      R.abilities(view).forEach(function (a) {
+        const id = a.source + '|' + a.name + '|' + a.text;
+        if (!seen[id]) { seen[id] = true; cards.push(Object.assign({ where: a.source === 'focus' ? R.focus(view).name : a.source === 'custom' ? 'Personale' : type.name }, a)); }
+      });
+    });
+    const cw = (inner - 10) / 2;
+    let col = 0, cy = [0, 0];
+    const startCards = function () {
+      doc.newPage();
+      doc.text(M, M + 12, 'Poteri e abilità speciali', 14, { bold: true, color: ACC });
+      cy = [M + 22, M + 22];
+    };
+    if (cards.length) startCards();
+    cards.forEach(function (a) {
+      const names = wrap(a.name, 10, cw - 12), body = wrap(a.text, 8.5, cw - 12);
+      const h = names.length * 12 + 22 + body.length * 10.5 + 6;
+      col = cy[0] <= cy[1] ? 0 : 1;
+      if (cy[col] + h > H - M) { startCards(); col = 0; }
+      const x = M + col * (cw + 10);
+      let ty = cy[col];
+      doc.rect(x, ty, cw, h, null, LINE);
+      doc.rect(x, ty, 3, h, ACC);
+      names.forEach(function (n) { ty += 12; doc.text(x + 8, ty, n, 10, { bold: true }); });
+      const cost = R.costLabel(a.cost);
+      ty += 10;
+      doc.text(x + 8, ty, [a.where + (a.tier ? ', grado ' + a.tier : ''), a.kind === 'A' ? 'Azione' : 'Passiva', cost].filter(Boolean).join('  |  '), 7, { color: ACC });
+      ty += 9;
+      if (a.en) doc.text(x + 8, ty, a.en + (a.page ? ' - ' + a.page : ''), 6.5, { color: '0.45 0.42 0.55' });
+      body.forEach(function (line) { ty += 10.5; doc.text(x + 8, ty, line, 8.5); });
+      cy[col] += h + 8;
+    });
+
+    return doc.build();
+  };
+})();

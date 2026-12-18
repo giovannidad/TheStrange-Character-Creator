@@ -1,0 +1,49 @@
+# Guida all'uso
+
+*[English](USER-GUIDE.md)*
+
+## Installare l'app
+
+Apri https://giovannidad.github.io/TheStrange-Character-Creator/
+
+- **iPhone / iPad (Safari):** Condividi > Aggiungi a schermata Home
+- **Android (Chrome):** menu > Installa app
+- **Computer (Chrome, Edge):** icona di installazione nella barra degli indirizzi
+
+## Creare un personaggio
+
+**Crea manualmente** guida in cinque passi: identità e tipo, riserve (6 punti), descrittore, focus, poteri e scelte richieste.
+
+**Genera a caso** crea un personaggio completo: scegli ricorsione e tipo o lasci al caso, rigeneri finché vuoi, poi premi *Tieni*.
+
+Vincoli applicati:
+
+- si parte con un focus della propria ricorsione; i focus trascinabili (D) di altre ricorsioni richiedono il consenso del GM (casella apposita);
+- *Trasla* e *Manipola l'Energia Strana* non possono essere focus iniziali;
+- le scelte di tipo, descrittore e focus vanno completate senza ripetizioni.
+
+## La scheda
+
+| Menu | Contenuto |
+|---|---|
+| Scheda | ricorsione attiva, riserve, danni, recuperi, abilità |
+| Poteri | carte di poteri e abilità; **Usa** scala il costo |
+| Zaino | armi, armature, cypher, denaro, equipaggiamento |
+| Crescita | PE, avanzamenti e modifiche manuali |
+| Storia | identità, ritratto, background, note |
+
+Le abilità si indicano con `+` (addestrato), `++` (specializzato) e `−` (debolezza). Due `+` sulla stessa abilità diventano `++`; un `+` e un `−` si annullano.
+
+## Salvare ed esportare
+
+Le schede restano nel browser del dispositivo: **cancellando i dati del sito si perdono**, quindi salva una copia.
+
+- **☰ Azioni > Salva JSON**: copia completa, da riaprire con *Apri JSON*.
+- **☰ Azioni > Esporta PDF compilabile**: file `The Strange - Nome Personaggio.pdf`, con i valori di gioco modificabili. Le modifiche fatte nel PDF non tornano nell'app.
+- Nello stesso menu: duplica ed elimina.
+
+## Limiti noti
+
+- Le abilità date dal focus sono descritte nelle carte, ma non compaiono nell'elenco abilità (salvo quelle scelte da te).
+- Manca il focus *Awakens Dangerous Psychic Talent*.
+- Diversi nomi italiani sono traduzioni libere: ogni carta riporta il nome inglese e, dove disponibile, la pagina.

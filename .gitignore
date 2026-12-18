@@ -1,0 +1,6 @@
+# I manuali sono protetti da copyright: non vanno mai pubblicati.
+# The rulebooks are copyrighted: never publish them.
+assets/
+*.pdf
+.DS_Store
+.claude/
