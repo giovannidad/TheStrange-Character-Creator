@@ -154,7 +154,7 @@
         const k = skills[i], ry = top + 18 + i * 16;
         doc.rect(M, ry, half, 16, null, LINE);
         field(p + 'abilita_' + i, M + 2, ry + 1, half - 36, 14, k ? k.name : '', { size: 8 });
-        field(p + 'abilita_liv_' + i, M + half - 30, ry + 1, 28, 14, k ? k.sign.replace('−', '-') : '', { size: 8, align: 1 });
+        field(p + 'abilita_liv_' + i, M + half - 30, ry + 1, 28, 14, k ? K.plain(k.sign) : '', { size: 8, align: 1 });
       }
       const rx = M + half + 16;
       heading('3. Armamento', rx, y, half);
@@ -171,14 +171,7 @@
 
     // Seconda parte: capacità, reperti, rapporto e note.
     newSheet();
-    const seen = {}, powers = [];
-    c.forms.forEach(function (form) {
-      const view = Object.assign({}, c, { activeForm: form.id });
-      R.abilities(view).forEach(function (a) {
-        const id = a.name + '|' + a.text;
-        if (!seen[id]) { seen[id] = true; powers.push(a); }
-      });
-    });
+    const powers = K.allAbilities(c).map(function (x) { return x.ability; });
     heading('5. Capacità anomale osservate', M, y, IN);
     y += 18;
     powers.forEach(function (a) {
@@ -227,7 +220,7 @@
       const bits = [f.look, f.connection].filter(Boolean).join(' ');
       return bits ? f.recursion + ': ' + bits : '';
     }).concat([c.notes, c.artifacts ? 'Artefatti: ' + c.artifacts : '', desc.traits.join(' '),
-      c.bought.map(function (b, i) { return 'Rango ' + (Math.floor(i / 4) + 1) + ': ' + b.note; }).join('; ')]).filter(Boolean).join('\n');
+      K.history(c).join('; ')]).filter(Boolean).join('\n');
     room(150);
     heading("8. Note dell'agente", M, y, IN);
     y += 18;

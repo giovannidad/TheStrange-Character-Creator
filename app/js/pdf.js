@@ -192,7 +192,23 @@
     return api;
   }
 
-  TS.pdfKit = { Doc: Doc, width: width, wrap: wrap, jpeg: jpeg, W: W, H: H };
+  // Le abilità di tutte le ricorsioni, senza doppioni, con la forma in cui si trovano.
+  function allAbilities(c) {
+    const seen = {}, out = [];
+    c.forms.forEach(function (form) {
+      const view = Object.assign({}, c, { activeForm: form.id });
+      TS.rules.abilities(view).forEach(function (a) {
+        const id = a.source + '|' + a.name + '|' + a.text;
+        if (!seen[id]) { seen[id] = true; out.push({ ability: a, view: view }); }
+      });
+    });
+    return out;
+  }
+  const history = function (c) { return c.bought.map(function (b, i) { return 'Rango ' + (Math.floor(i / 4) + 1) + ': ' + b.note; }); };
+  // Nei campi si usa il trattino: il segno meno non esiste nei font standard del PDF.
+  const plain = function (sign) { return sign.replace('−', '-'); };
+
+  TS.pdfKit = { Doc: Doc, width: width, wrap: wrap, W: W, H: H, allAbilities: allAbilities, history: history, plain: plain };
 
   TS.buildPDF = function (c) {
     const R = TS.rules, s = R.stats(c), type = R.type(c), desc = R.descriptor(c);
@@ -258,8 +274,7 @@
       y += 42;
 
       const half = (inner - 10) / 2;
-      // Nei campi si usa il trattino: il segno meno non esiste nei font standard del PDF.
-      const skills = R.skills(view).filter(function (k) { return k.sign; }).map(function (k) { return [k.name, k.sign.replace('−', '-')]; });
+      const skills = R.skills(view).filter(function (k) { return k.sign; }).map(function (k) { return [k.name, plain(k.sign)]; });
       title('Abilità (+  ++  -)', M, y, half);
       title('Armi e attacchi', M + half + 10, y, half);
       const rows = Math.max(9, skills.length);
@@ -312,8 +327,8 @@
     });
     blocks.push(['Artefatti', 'artefatti', c.artifacts, 70]);
     blocks.push(['Tratti del descrittore', 'tratti', desc.traits.join('\n'), 60]);
-    blocks.push(['Avanzamenti', 'avanzamenti', c.bought.map(function (b, i) { return 'Rango ' + (Math.floor(i / 4) + 1) + ': ' + b.note; }).join('\n'), 120]);
-    if (allSkills.length > 14) blocks.push(['Altre abilità', 'altre_abilita', allSkills.slice(14).map(function (k) { return k.sign.replace('−', '-') + ' ' + k.name; }).join('\n'), 90]);
+    blocks.push(['Avanzamenti', 'avanzamenti', history(c).join('\n'), 120]);
+    if (allSkills.length > 14) blocks.push(['Altre abilità', 'altre_abilita', allSkills.slice(14).map(function (k) { return plain(k.sign) + ' ' + k.name; }).join('\n'), 90]);
     const photo = !!jpeg(c.portrait);
     blocks.forEach(function (b) {
       if (y + 17 + b[3] > H - M) { doc.newPage(); y = M; }
@@ -329,13 +344,9 @@
     });
 
     // Carte dei poteri, due colonne
-    const seen = {}, cards = [];
-    c.forms.forEach(function (form) {
-      const view = Object.assign({}, c, { activeForm: form.id });
-      R.abilities(view).forEach(function (a) {
-        const id = a.source + '|' + a.name + '|' + a.text;
-        if (!seen[id]) { seen[id] = true; cards.push(Object.assign({ where: a.source === 'focus' ? R.focus(view).name : a.source === 'custom' ? 'Personale' : type.name }, a)); }
-      });
+    const cards = allAbilities(c).map(function (x) {
+      const a = x.ability;
+      return Object.assign({ where: a.source === 'focus' ? R.focus(x.view).name : a.source === 'custom' ? 'Personale' : type.name }, a);
     });
     const cw = (inner - 10) / 2;
     let col = 0, cy = [0, 0];

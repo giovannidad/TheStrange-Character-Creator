@@ -18,10 +18,18 @@
       return { chars: [], current: null };
     }
   }
+  let pendingSave;
   function save() {
+    clearTimeout(pendingSave);
+    pendingSave = 0;
     try { localStorage.setItem(KEY, JSON.stringify(db)); }
     catch (e) { toast('Memoria piena: esporta le schede in JSON.'); }
   }
+  const saveSoon = function () { clearTimeout(pendingSave); pendingSave = setTimeout(save, 400); };
+  const flush = function () { if (pendingSave) save(); };
+  // Chiudendo o lasciando l'app non si perde l'ultima modifica.
+  addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') flush(); });
   const cur = function () { return db.chars.find(function (c) { return c.id === db.current; }); };
 
   let toastTimer;
@@ -377,24 +385,25 @@
     const send = function (portrait) {
       download(pdfName(c.name).replace(/\.pdf$/, bw ? ' - Fascicolo BN.pdf' : ' - Fascicolo.pdf'), TS.buildDossier(c, { bw: bw, portrait: portrait }), 'application/pdf');
     };
-    if (bw && c.portrait) toJpeg(c.portrait, true, send); else send(c.portrait);
+    if (bw && c.portrait) toJpeg(c.portrait, { gray: true }, send); else send(c.portrait);
   }
-  // Ridisegna un'immagine come JPEG, se serve in toni di grigio.
-  function toJpeg(src, gray, done) {
+  // Ridisegna un'immagine come JPEG su fondo bianco, ridotta a max pixel e se serve in toni di grigio.
+  function toJpeg(src, opts, done, fail) {
     const img = new Image();
     img.onload = function () {
+      const k = opts.max ? Math.min(1, opts.max / Math.max(img.width, img.height)) : 1;
       const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
-      cv.width = img.width; cv.height = img.height;
+      cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
       ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
-      ctx.drawImage(img, 0, 0);
-      if (gray) {
+      ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      if (opts.gray) {
         const px = ctx.getImageData(0, 0, cv.width, cv.height), d = px.data;
         for (let i = 0; i < d.length; i += 4) d[i] = d[i + 1] = d[i + 2] = d[i] * 0.299 + d[i + 1] * 0.587 + d[i + 2] * 0.114;
         ctx.putImageData(px, 0, 0);
       }
-      done(cv.toDataURL('image/jpeg', 0.85));
+      done(cv.toDataURL('image/jpeg', opts.quality || 0.85));
     };
-    img.onerror = function () { done(''); };
+    img.onerror = fail || function () { done(''); };
     img.src = src;
   }
 
@@ -407,7 +416,7 @@
       const c = R.normalize(raw);
       // Il ritratto deve essere un'immagine incorporata, non un indirizzo esterno.
       if (!/^data:image\//.test(c.portrait)) c.portrait = '';
-      else if (!/^data:image\/jpeg/.test(c.portrait)) toJpeg(c.portrait, false, function (url) { c.portrait = url; save(); });
+      else if (!/^data:image\/jpeg/.test(c.portrait)) toJpeg(c.portrait, {}, function (url) { c.portrait = url; save(); });
       c.id = String(c.id).replace(/[^\w-]/g, '') || R.uid();
       c.forms.forEach(function (f) {
         const old = f.id;
@@ -703,7 +712,7 @@
     }
     if (el.dataset && el.dataset.choice) {
       target().choices[el.dataset.choice] = el.value;
-      if (ui.screen === 'sheet') save();
+      if (ui.screen === 'sheet') saveSoon();
       return;
     }
     if (!path) return;
@@ -714,7 +723,7 @@
     // Un focus scelto a mano resta; quello casuale segue la ricorsione se non è più ammesso.
     if (path === 'form.focusId') delete R.form(c).autoFocus;
     if (path === 'form.recursion' && R.form(c).autoFocus && (!R.focus(c) || !R.focusAllowed(c, R.form(c), R.focus(c)))) randomFocus(c, R.form(c));
-    if (ui.screen === 'sheet') save();
+    if (ui.screen === 'sheet') saveSoon();
   });
 
   document.addEventListener('change', function (e) {
@@ -760,17 +769,9 @@
   });
 
   function shrink(file, done) {
-    const img = new Image(), url = URL.createObjectURL(file);
-    img.onload = function () {
-      const k = Math.min(1, 420 / Math.max(img.width, img.height));
-      const cv = document.createElement('canvas');
-      cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
-      cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
-      URL.revokeObjectURL(url);
-      done(cv.toDataURL('image/jpeg', 0.82));
-    };
-    img.onerror = function () { toast('Immagine non leggibile.'); };
-    img.src = url;
+    const url = URL.createObjectURL(file);
+    toJpeg(url, { max: 420, quality: 0.82 }, function (jpg) { URL.revokeObjectURL(url); done(jpg); },
+      function () { URL.revokeObjectURL(url); toast('Immagine non leggibile.'); });
   }
 
   $('#foot').innerHTML = 'v' + esc(self.APP_VERSION) + ' · <a href="https://www.giovannidaddabbo.com" target="_blank" rel="noopener">Giovanni D\'Addabbo</a>' +
